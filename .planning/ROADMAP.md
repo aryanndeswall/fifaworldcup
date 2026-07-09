@@ -1,7 +1,7 @@
 # Roadmap: ArenaOS Serverless Migration
 
 ## Overview
-This roadmap governs the migration of the ArenaOS monorepo to a unified full-stack Next.js application designed to run serverless on Vercel, utilizing Neon PostgreSQL (PostGIS) and Upstash Redis.
+This roadmap governs the migration of the ArenaOS monorepo to a split two-app architecture (fan + admin) deployed independently on Vercel, sharing a pnpm workspace, Neon PostgreSQL, and Upstash Redis.
 
 ## Phases
 
@@ -9,6 +9,7 @@ This roadmap governs the migration of the ArenaOS monorepo to a unified full-sta
 - [x] **Phase 2: Gemini AI Command Gateway** - Port Gemini client gateway and schema validations to TypeScript Next.js route handlers. (completed 2026-07-09)
 - [x] **Phase 3: Telemetry Stream & Simulation** - Implement Server-Sent Events (SSE) using Upstash Redis to push crowd ingress simulation data. (completed 2026-07-09)
 - [ ] **Phase 4: Deployment & Verification** - Deploy the unified application to Vercel and verify real-time routing under production serverless constraints.
+- [ ] **Phase 5: Monorepo Restructure & Auth** - Restructure into `apps/fan/` + `apps/admin/` pnpm workspace, add Clerk auth to admin, split Neon DB roles, add Upstash Redis.
 
 ## Phase Details
 
@@ -66,10 +67,28 @@ Plans:
 Plans:
 - [ ] 04-01: Configure production environment variables, deploy to Vercel, and run validation.
 
+### Phase 5: Monorepo Restructure & Auth
+**Goal**: Split into two independent Vercel deployments (fan + admin) from one pnpm monorepo, with Clerk auth protecting all admin routes.
+**Depends on**: Phase 4
+**Requirements**: SEC-01, SEC-02, ARCH-01
+**Success Criteria**:
+  1. `apps/fan/` and `apps/admin/` are standalone Next.js 15 apps in a pnpm workspace.
+  2. Shared code lives in `packages/db`, `packages/ui`, `packages/lib`.
+  3. Clerk `authMiddleware()` protects all `/api/command` and admin dashboard routes.
+  4. Fan app uses Neon `readonly` Postgres role; admin uses `readwrite`.
+  5. Upstash Redis replaces in-memory simulation state.
+  6. Both apps deploy independently on Vercel with no shared env vars.
+**Plans**: TBD — plan phase before executing
+
+Plans:
+- [ ] 05-01: Restructure pnpm workspace into apps/ + packages/ directories.
+- [ ] 05-02: Add Clerk auth to admin app and split Neon DB roles.
+- [ ] 05-03: Wire Upstash Redis for pub-sub telemetry (replaces in-memory simulation).
+
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -77,3 +96,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. AI Command Gateway | 1/1 | Complete    | 2026-07-09 |
 | 3. Telemetry & Sim | 1/0 | Complete    | 2026-07-09 |
 | 4. Deployment | 0/1 | Not started | - |
+| 5. Monorepo Restructure & Auth | 0/3 | Not started | - |
