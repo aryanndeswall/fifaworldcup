@@ -21,6 +21,7 @@
     "pg": "^8.22.0",
     "react": "19.0.0-rc.0",
     "react-dom": "19.0.0-rc.0",
+    "zod": "^4.4.3",
     "zustand": "^4.5.4"
   },
   "devDependencies": {
