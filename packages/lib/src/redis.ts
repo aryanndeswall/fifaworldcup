@@ -1,0 +1,31 @@
+import { Redis } from '@upstash/redis';
+
+class MockRedis {
+  private store: Record<string, Record<string, string>> = {};
+
+  async hset(key: string, value: Record<string, any>) {
+    if (!this.store[key]) {
+      this.store[key] = {};
+    }
+    for (const [k, v] of Object.entries(value)) {
+      this.store[key][k] = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    }
+    return Object.keys(value).length;
+  }
+
+  async hgetall(key: string) {
+    return this.store[key] || null;
+  }
+}
+
+const url = process.env.UPSTASH_REDIS_REST_URL;
+const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+export const redis = url && token 
+  ? new Redis({ url, token }) 
+  : (new MockRedis() as unknown as Redis);
+
+if (!url || !token) {
+  // ponytail: Fall back to in-memory simulation store when Upstash keys are missing
+  console.warn('UPSTASH_REDIS_REST_URL or UPSTASH_REDIS_REST_TOKEN is missing. Falling back to MockRedis.');
+}
