@@ -5,11 +5,11 @@ import * as schema from './schema';
 export * from './schema';
 
 const dbUrl = process.env.DATABASE_URL;
-const readonlyDbUrl = process.env.DATABASE_READONLY_URL || dbUrl;
-
 if (!dbUrl) {
   throw new Error('DATABASE_URL is not defined in the environment variables');
 }
+
+const readonlyDbUrl = process.env.DATABASE_READONLY_URL || dbUrl;
 
 const writePool = new Pool({
   connectionString: dbUrl,
