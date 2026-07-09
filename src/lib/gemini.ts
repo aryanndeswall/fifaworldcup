@@ -113,7 +113,7 @@ function generateMockResponse(command: string): CommandResponse {
       reason: command,
       estimatedTimeMinutes: 10,
     };
-  } else if (lowercase.includes('congestion') || lowercase.includes('crowd') || lowercase.includes('queue')) {
+  } else if (lowercase.includes('congestion') || lowercase.includes('congested') || lowercase.includes('crowd') || lowercase.includes('queue')) {
     result.incident = {
       title: 'Crowd Congestion Alert',
       category: 'crowd',
