@@ -9,7 +9,7 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'postgresql',
   schemaFilter: ["public"],
-  tablesFilter: ["zones", "gates", "turnstiles"],
+  tablesFilter: ["zones", "gates", "turnstiles", "incidents"],
   dbCredentials: {
     url: process.env.DATABASE_URL,
   },
