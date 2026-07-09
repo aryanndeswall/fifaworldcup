@@ -1,4 +1,4 @@
-import { pgTable, text, integer } from 'drizzle-orm/pg-core';
+import { pgTable, text, integer, timestamp } from 'drizzle-orm/pg-core';
 
 export const zones = pgTable('zones', {
   id: text('id').primaryKey(),
@@ -21,3 +21,15 @@ export const turnstiles = pgTable('turnstiles', {
   status: text('status').notNull().default('active'), // 'active' | 'congested' | 'offline'
   throughputRate: integer('throughput_rate').notNull().default(0),
 });
+
+export const incidents = pgTable('incidents', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  category: text('category').notNull(), // 'crowd' | 'security' | 'medical' | 'infrastructure'
+  severity: text('severity').notNull(), // 'low' | 'medium' | 'high' | 'critical'
+  zoneId: text('zone_id').references(() => zones.id),
+  description: text('description'),
+  status: text('status').notNull().default('active'), // 'active' | 'resolved'
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
