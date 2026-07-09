@@ -81,7 +81,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 05-01: Restructure pnpm workspace into apps/ + packages/ directories.
+- [x] 05-01: Restructure pnpm workspace into apps/ + packages/ directories.
 - [ ] 05-02: Add Clerk auth to admin app and split Neon DB roles.
 - [ ] 05-03: Wire Upstash Redis for pub-sub telemetry (replaces in-memory simulation).
 
