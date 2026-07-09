@@ -1,10 +1,5 @@
-import { db, zones, gates, turnstiles } from '@arenaos/db';
-
-// Simulation state stored in-memory (resets on cold starts — acceptable for demo)
-// ponytail: In production this would live in Upstash Redis
-const simulationState: Record<string, { occupancy: number; throughput: number; status: string }> = {};
-let simulationRunning = false;
-let lastSeed = 0;
+import { db, zones, gates } from '@arenaos/db';
+import { redis } from '@arenaos/lib';
 
 export interface TelemetrySnapshot {
   timestamp: string;
@@ -43,48 +38,81 @@ function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v));
 }
 
-async function seedSimulationState() {
-  // Only seed once per process lifetime
-  if (Object.keys(simulationState).length > 0) return;
+// Loads simulation state from Redis or seeds it if missing
+async function loadSimulationState(): Promise<Record<string, { occupancy: number; throughput: number; status: string }>> {
+  const cacheKey = 'stadium:telemetry';
+  try {
+    const cached = await redis.hgetall(cacheKey);
+    if (cached && Object.keys(cached).length > 0) {
+      const state: Record<string, { occupancy: number; throughput: number; status: string }> = {};
+      for (const [k, v] of Object.entries(cached)) {
+        if (typeof v === 'string') {
+          state[k] = JSON.parse(v);
+        } else {
+          state[k] = v as any;
+        }
+      }
+      return state;
+    }
+  } catch (err) {
+    console.error('Failed to read simulation state from Redis, seeding default:', err);
+  }
 
+  // Seed default state
   const dbGates = await db.select().from(gates);
+  const state: Record<string, { occupancy: number; throughput: number; status: string }> = {};
   for (const g of dbGates) {
-    simulationState[g.id] = {
+    state[g.id] = {
       occupancy: Math.floor(Math.random() * g.currentOccupancy || Math.floor(Math.random() * 1500) + 200),
       throughput: Math.floor(Math.random() * 120) + 30,
       status: 'active',
     };
   }
+  
+  try {
+    await redis.hset(cacheKey, state);
+  } catch (err) {
+    console.error('Failed to save seeded simulation state to Redis:', err);
+  }
+
+  return state;
 }
 
-function tickSimulation() {
-  // Randomly walk occupancy values each tick
-  for (const id of Object.keys(simulationState)) {
-    const state = simulationState[id];
+async function saveSimulationState(state: Record<string, { occupancy: number; throughput: number; status: string }>) {
+  const cacheKey = 'stadium:telemetry';
+  try {
+    await redis.hset(cacheKey, state);
+  } catch (err) {
+    console.error('Failed to save updated simulation state to Redis:', err);
+  }
+}
+
+function tickSimulation(state: Record<string, { occupancy: number; throughput: number; status: string }>) {
+  for (const id of Object.keys(state)) {
+    const s = state[id];
     const delta = Math.floor(Math.random() * 80) - 35; // -35 to +45
-    state.occupancy = clamp(state.occupancy + delta, 0, 3000);
-    state.throughput = clamp(state.throughput + Math.floor(Math.random() * 20) - 10, 5, 250);
-    // Occasionally flip congestion status
-    if (state.occupancy > 2500) {
-      state.status = 'congested';
-    } else if (state.occupancy < 1000 && state.status === 'congested') {
-      state.status = 'active';
+    s.occupancy = clamp(s.occupancy + delta, 0, 3000);
+    s.throughput = clamp(s.throughput + Math.floor(Math.random() * 20) - 10, 5, 250);
+    if (s.occupancy > 2500) {
+      s.status = 'congested';
+    } else if (s.occupancy < 1000 && s.status === 'congested') {
+      s.status = 'active';
     }
   }
 }
 
 export async function getSnapshot(): Promise<TelemetrySnapshot> {
-  await seedSimulationState();
-  tickSimulation();
+  const state = await loadSimulationState();
+  tickSimulation(state);
+  await saveSimulationState(state);
 
   const dbZones = await db.select().from(zones);
   const dbGates = await db.select().from(gates);
 
-  // Aggregate occupancy per zone from gates
   const zoneOccupancy: Record<string, number> = {};
   for (const g of dbGates) {
-    const state = simulationState[g.id] ?? { occupancy: 0, throughput: 0, status: 'active' };
-    zoneOccupancy[g.zoneId] = (zoneOccupancy[g.zoneId] ?? 0) + state.occupancy;
+    const s = state[g.id] ?? { occupancy: 0, throughput: 0, status: 'active' };
+    zoneOccupancy[g.zoneId] = (zoneOccupancy[g.zoneId] ?? 0) + s.occupancy;
   }
 
   const zoneSnapshots = dbZones.map(z => {
@@ -101,14 +129,14 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
   });
 
   const gateSnapshots = dbGates.map(g => {
-    const state = simulationState[g.id] ?? { occupancy: 0, throughput: 30, status: 'active' };
+    const s = state[g.id] ?? { occupancy: 0, throughput: 30, status: 'active' };
     return {
       id: g.id,
       name: g.name,
       zoneId: g.zoneId,
-      occupancy: state.occupancy,
-      status: state.status,
-      throughputRate: state.throughput,
+      occupancy: s.occupancy,
+      status: s.status,
+      throughputRate: s.throughput,
     };
   });
 
@@ -118,8 +146,8 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
 
   return {
     timestamp: new Date().toISOString(),
-    zones: zoneSnapshots,
-    gates: gateSnapshots,
+    zones: zoneSnapshots.sort((a, b) => a.id.localeCompare(b.id)),
+    gates: gateSnapshots.sort((a, b) => a.id.localeCompare(b.id)),
     globalStats: {
       totalOccupancy,
       totalCapacity,
