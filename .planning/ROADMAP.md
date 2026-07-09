@@ -78,7 +78,7 @@ Plans:
   4. Fan app uses Neon `readonly` Postgres role; admin uses `readwrite`.
   5. Upstash Redis replaces in-memory simulation state.
   6. Both apps deploy independently on Vercel with no shared env vars.
-**Plans**: TBD — plan phase before executing
+**Plans**: 3 plans
 
 Plans:
 - [ ] 05-01: Restructure pnpm workspace into apps/ + packages/ directories.
