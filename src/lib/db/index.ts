@@ -1,12 +1,16 @@
-import { neon, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-http';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 
-// Enable database connection cache for serverless environments
-neonConfig.fetchConnectionCache = true;
-
+// ponytail: Using standard pg Pool instead of Neon HTTP driver so the same DB_URL
+// works for both local Docker Postgres (tcp) and Neon production (ssl tcp).
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is not defined in the environment variables');
 }
 
-const sql = neon(process.env.DATABASE_URL);
-export const db = drizzle(sql);
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL.includes('neon.tech') ? { rejectUnauthorized: false } : false,
+});
+
+export const db = drizzle(pool);
+
