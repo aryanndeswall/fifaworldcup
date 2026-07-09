@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArenaOS - Volunteer Client</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ffd2d3",
+                        "surface-container-highest": "#2e3447",
+                        "primary": "#00f3ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003824",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#0d1515",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "border-slate": "#1e293b",
+                        "on-tertiary": "#67001b",
+                        "on-primary-container": "#000000",
+                        "on-secondary-container": "#00311f",
+                        "surface-container-lowest": "#081010",
+                        "surface-container": "#191f31",
+                        "on-surface-variant": "#bbc9cd",
+                        "active-cyan": "#00f3ff",
+                        "primary-fixed-dim": "#00f3ff",
+                        "surface-tint": "#00f3ff",
+                        "on-tertiary-fixed": "#40000d",
+                        "surface-variant": "#2e3447",
+                        "outline-variant": "#3c494c",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-container": "#00a572",
+                        "tertiary-container": "#ffaaaf",
+                        "tertiary-fixed": "#ffdadb",
+                        "on-tertiary-container": "#a0002f",
+                        "primary-fixed": "#00f3ff",
+                        "surface-glass": "rgba(13, 21, 21, 0.8)",
+                        "background": "#0d1515",
+                        "warning-amber": "#f59e0b",
+                        "primary-container": "#00f3ff",
+                        "on-background": "#ffffff",
+                        "status-emerald": "#34d399",
+                        "on-surface": "#ffffff",
+                        "surface-container-low": "#151d1e",
+                        "on-error": "#690005",
+                        "outline": "#859397",
+                        "inverse-primary": "#006877",
+                        "surface-bright": "#333b3b",
+                        "surface-container-high": "#23293c",
+                        "inverse-on-surface": "#2a3043",
+                        "inverse-surface": "#ffffff",
+                        "on-primary": "#000000",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#000000",
+                        "surface-dim": "#0d1515",
+                        "critical-rose": "#f43f5e",
+                        "secondary": "#4edea3",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"],
+                        "metric-sm": ["JetBrains Mono"],
+                        "headline-lg": ["JetBrains Mono"],
+                        "metric-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700", "letterSpacing": "0.05em" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "metric-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "metric-lg": ["20px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low border-b-4 border-primary fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="font-display-lg text-display-lg text-primary uppercase tracking-tighter text-[28px] font-black drop-shadow-[0_0_8px_rgba(0,243,255,0.5)]">ArenaOS</div>
+<div class="flex items-center gap-4 hidden md:flex">
+<!-- Nav links omitted for mobile focus as per rules -->
+</div>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-primary/20 border-2 border-transparent hover:border-primary transition-colors p-1 active:scale-95 duration-100">
+<span class="material-symbols-outlined block drop-shadow-[0_0_5px_rgba(0,243,255,0.5)]">notifications</span>
+</button>
+<button class="text-primary hover:bg-primary/20 border-2 border-transparent hover:border-primary transition-colors p-1 active:scale-95 duration-100 hidden md:block">
+<span class="material-symbols-outlined block drop-shadow-[0_0_5px_rgba(0,243,255,0.5)]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-28 px-margin-mobile flex flex-col gap-8 md:hidden"> <!-- Mobile specific layout -->
+<!-- Shift Status Header -->
+<section class="bg-surface border-4 border-primary p-4 flex flex-col gap-6 shadow-[4px_4px_0_0_#00f3ff]">
+<div class="flex justify-between items-start border-b-2 border-primary pb-4">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary uppercase drop-shadow-[0_0_5px_rgba(0,243,255,0.3)]">Security Sector 4</h2>
+<p class="font-metric-sm text-metric-sm text-on-surface mt-2 tracking-widest uppercase">ID: V-0942 | Shift: 14:00-22:00</p>
+</div>
+<div class="w-12 h-12 bg-primary/10 flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-primary drop-shadow-[0_0_8px_rgba(0,243,255,0.8)]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-0 border-2 border-primary">
+<button class="py-3 text-center bg-primary text-on-primary font-label-caps text-label-caps border-r-2 border-primary tracking-widest">ONLINE</button>
+<button class="py-3 text-center text-primary hover:bg-primary/20 font-label-caps text-label-caps border-r-2 border-primary transition-colors tracking-widest">IDLE</button>
+<button class="py-3 text-center text-primary hover:bg-primary/20 font-label-caps text-label-caps transition-colors tracking-widest">OFFLINE</button>
+</div>
+</section>
+<!-- Active Dispatch Task Card -->
+<section class="bg-surface border-4 border-critical-rose flex flex-col relative shadow-[4px_4px_0_0_#f43f5e]">
+<div class="bg-critical-rose px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-on-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-caps text-label-caps text-on-error uppercase font-black text-sm tracking-widest">Critical Priority</span>
+</div>
+<div class="p-5 flex flex-col gap-6">
+<div class="border-b-2 border-on-surface-variant/30 pb-4">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase mb-3 drop-shadow-[0_0_5px_rgba(255,255,255,0.3)]">Congestion at Gate A</h3>
+<p class="text-on-surface text-base font-metric-sm leading-relaxed">Crowd density exceeding safety limits. Immediate intervention required to prevent crush hazard.</p>
+</div>
+<div class="flex flex-col gap-4">
+<label class="flex items-center gap-4 cursor-pointer group">
+<div class="relative flex items-center justify-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-8 h-8 border-2 border-primary bg-surface peer-checked:bg-primary transition-colors"></div>
+<span class="material-symbols-outlined absolute text-on-primary opacity-0 peer-checked:opacity-100 pointer-events-none" style="font-size: 20px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-on-surface group-hover:text-primary transition-colors uppercase tracking-widest">Check gate status</span>
+</label>
+<label class="flex items-center gap-4 cursor-pointer group">
+<div class="relative flex items-center justify-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-8 h-8 border-2 border-primary bg-surface peer-checked:bg-primary transition-colors"></div>
+<span class="material-symbols-outlined absolute text-on-primary opacity-0 peer-checked:opacity-100 pointer-events-none" style="font-size: 20px; font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-on-surface group-hover:text-primary transition-colors uppercase tracking-widest">Deploy barriers</span>
+</label>
+</div>
+<button class="w-full mt-2 bg-transparent text-primary font-label-caps text-label-caps py-4 px-4 border-4 border-primary hover:bg-primary hover:text-on-primary active:scale-[0.98] transition-all uppercase tracking-widest flex items-center justify-center gap-3 text-sm shadow-[0_0_15px_rgba(0,243,255,0.2)_inset,0_0_15px_rgba(0,243,255,0.2)]">
+<span class="material-symbols-outlined">check_circle</span>
+                    ACCEPT DISPATCH
+                </button>
+</div>
+</section>
+<!-- Nearby Responders -->
+<section class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-primary uppercase tracking-widest pl-1 border-b-2 border-primary pb-2">Nearby Units</h4>
+<div class="bg-surface border-2 border-primary divide-y-2 divide-primary">
+<div class="flex justify-between items-center p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary-container text-on-secondary-container flex items-center justify-center border-2 border-secondary-container">
+<span class="material-symbols-outlined" style="font-size: 20px;">medical_services</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-on-surface uppercase tracking-widest">Medic Team 4</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary text-sm">80m</span>
+</div>
+<div class="flex justify-between items-center p-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-variant text-on-surface flex items-center justify-center border-2 border-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">security</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-on-surface uppercase tracking-widest">Patrol Unit Bravo</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-sm">120m</span>
+</div>
+</div>
+</section>
+<!-- Radio Sync Log -->
+<section class="flex flex-col gap-3">
+<h4 class="font-label-caps text-label-caps text-status-emerald uppercase tracking-widest pl-1 border-b-2 border-status-emerald pb-2">Radio Sync Log</h4>
+<div class="bg-black border-2 border-status-emerald p-4 font-metric-sm text-metric-sm flex flex-col gap-3 overflow-y-auto max-h-40 shadow-[0_0_10px_rgba(52,211,153,0.1)_inset]">
+<div class="flex gap-3 items-start">
+<span class="text-status-emerald/50 shrink-0">[14:22:01]</span>
+<span class="text-status-emerald font-bold shrink-0">CMD:</span>
+<span class="text-status-emerald/90 uppercase tracking-wide">All units be advised, congestion at Gate A increasing.</span>
+</div>
+<div class="flex gap-3 items-start">
+<span class="text-status-emerald/50 shrink-0">[14:22:15]</span>
+<span class="text-primary font-bold shrink-0">U-Bravo:</span>
+<span class="text-status-emerald/90 uppercase tracking-wide">Copy CMD, moving to intercept.</span>
+</div>
+<div class="flex gap-3 items-start">
+<span class="text-status-emerald/50 shrink-0">[14:23:40]</span>
+<span class="text-critical-rose font-bold shrink-0">SYS:</span>
+<span class="text-status-emerald/70 uppercase tracking-wide">Automated dispatch sent to Sec-4.</span>
+</div>
+<div class="flex gap-2 items-center mt-2 opacity-70">
+<div class="w-2 h-4 bg-status-emerald animate-pulse"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface border-t-4 border-primary docked full-width bottom-0 fixed left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 md:hidden">
+<!-- Live Map: Inactive -->
+<button class="flex flex-col items-center justify-center text-primary/50 hover:text-primary active:scale-95 transition-all p-2">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="font-label-caps text-label-caps">MAP</span>
+</button>
+<!-- Tasks: Active -->
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary py-2 px-6 active:scale-95 transition-transform border-2 border-primary shadow-[0_0_10px_rgba(0,243,255,0.5)]">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-caps text-label-caps">TASKS</span>
+</button>
+<!-- SOS: Inactive -->
+<button class="flex flex-col items-center justify-center text-primary/50 hover:text-primary active:scale-95 transition-all p-2">
+<span class="material-symbols-outlined mb-1">emergency</span>
+<span class="font-label-caps text-label-caps">SOS</span>
+</button>
+<!-- Profile: Inactive -->
+<button class="flex flex-col items-center justify-center text-primary/50 hover:text-primary active:scale-95 transition-all p-2">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-caps text-label-caps">USR</span>
+</button>
+</nav>
+</body></html>

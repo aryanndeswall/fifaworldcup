@@ -1,0 +1,43 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+.pnpm-store/
+
+# Next.js build outputs
+.next/
+out/
+build/
+
+# Python virtual environment and cache
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Local environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database migrations / logs
+*.log
+docker-data/
+postgres-data/
+redis-data/

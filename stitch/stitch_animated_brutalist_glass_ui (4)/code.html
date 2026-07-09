@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArenaOS - Infrastructure</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4dfbff",
+                        "on-primary": "#003639",
+                        "primary-container": "#004f53",
+                        "on-primary-container": "#85fdfa",
+                        "secondary": "#aef2ff",
+                        "on-secondary": "#00363d",
+                        "secondary-container": "#004f58",
+                        "on-secondary-container": "#c4f5ff",
+                        "tertiary": "#ffa1f3",
+                        "on-tertiary": "#51004b",
+                        "tertiary-container": "#700069",
+                        "on-tertiary-container": "#ffd7f3",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffb4ab",
+                        "background": "#0d1515",
+                        "on-background": "#dfebe9",
+                        "surface": "#0d1515",
+                        "on-surface": "#dfebe9",
+                        "surface-variant": "#3f4949",
+                        "on-surface-variant": "#bfc8c8",
+                        "outline": "#899392",
+                        "outline-variant": "#3f4949",
+                        "inverse-surface": "#dfebe9",
+                        "inverse-on-surface": "#2d3131",
+                        "inverse-primary": "#00696e",
+                        "surface-dim": "#0d1515",
+                        "surface-bright": "#333b3b",
+                        "surface-container-lowest": "#081010",
+                        "surface-container-low": "#151d1e",
+                        "surface-container": "#192122",
+                        "surface-container-high": "#232b2c",
+                        "surface-container-highest": "#2e3636",
+                        "neon-green": "#39ff14",
+                        "neon-pink": "#ff007f",
+                        "neon-yellow": "#ccff00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "sm": "0px",
+                        "md": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "2xl": "0px",
+                        "3xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "container-max": "1440px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["JetBrains Mono"],
+                        "body-md": ["JetBrains Mono"],
+                        "metric-sm": ["JetBrains Mono"],
+                        "headline-lg": ["JetBrains Mono"],
+                        "metric-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "metric-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "metric-lg": ["32px", { "lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "800" }]
+                    },
+                    "boxShadow": {
+                        "brutal": "4px 4px 0px 0px rgba(77, 251, 255, 1)",
+                        "brutal-hover": "6px 6px 0px 0px rgba(77, 251, 255, 1)",
+                        "brutal-pink": "4px 4px 0px 0px rgba(255, 0, 127, 1)",
+                        "brutal-green": "4px 4px 0px 0px rgba(57, 255, 20, 1)",
+                        "brutal-yellow": "4px 4px 0px 0px rgba(204, 255, 0, 1)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { 
+            background-color: #0d1515; 
+            color: #dfebe9; 
+            background-image: linear-gradient(#192122 1px, transparent 1px), linear-gradient(90deg, #192122 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .brutal-card {
+            background-color: #0d1515;
+            border: 2px solid #899392;
+        }
+        .text-shadow-neon {
+            text-shadow: 0 0 10px rgba(77, 251, 255, 0.5), 0 0 20px rgba(77, 251, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="flex bg-background text-on-background min-h-screen">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen p-4 bg-surface border-r-4 border-outline fixed left-0 top-0 w-64 z-40 transition-all duration-200 ease-in-out shadow-brutal">
+<div class="mb-8 border-b-4 border-primary pb-4">
+<h1 class="font-display-lg text-headline-lg text-primary text-shadow-neon uppercase">ArenaOS</h1>
+<p class="font-label-caps text-label-caps text-on-surface mt-2 uppercase tracking-widest bg-primary text-on-primary px-2 py-1 inline-block border-2 border-on-primary">Sector 7 Admin</p>
+</div>
+<ul class="flex flex-col gap-unit flex-grow">
+<li>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:text-primary border-2 border-transparent hover:border-primary font-body-md text-body-md transition-colors uppercase" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Command Center
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:text-primary border-2 border-transparent hover:border-primary font-body-md text-body-md transition-colors uppercase" href="#">
+<span class="material-symbols-outlined">warning</span>
+                    Incidents
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:text-primary border-2 border-transparent hover:border-primary font-body-md text-body-md transition-colors uppercase" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Roster
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 bg-primary text-on-primary border-4 border-on-primary shadow-brutal font-body-md text-body-md font-bold uppercase" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">router</span>
+                    Infrastructure
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-variant hover:text-primary border-2 border-transparent hover:border-primary font-body-md text-body-md transition-colors uppercase" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Analytics
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-4 border-t-4 border-outline">
+<button class="w-full py-3 mb-4 bg-tertiary text-on-tertiary font-metric-sm text-metric-sm uppercase tracking-wider border-4 border-on-tertiary shadow-[4px_4px_0px_0px_rgba(81,0,75,1)] hover:bg-on-tertiary hover:text-tertiary transition-colors">Generate Report</button>
+<ul class="flex flex-col gap-unit">
+<li>
+<a class="flex items-center gap-3 p-2 text-on-surface hover:text-primary font-label-caps text-label-caps transition-colors border-2 border-transparent hover:border-primary" href="#">
+<span class="material-symbols-outlined text-[16px]">help</span> Support
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-2 text-on-surface hover:text-primary font-label-caps text-label-caps transition-colors border-2 border-transparent hover:border-primary" href="#">
+<span class="material-symbols-outlined text-[16px]">terminal</span> Logs
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- TopAppBar (Mobile) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-surface border-b-4 border-primary md:hidden shadow-brutal">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary uppercase tracking-tighter text-shadow-neon">ArenaOS</h1>
+<div class="flex gap-4">
+<button class="text-on-surface hover:text-primary transition-colors active:scale-95 duration-100 p-2 border-2 border-transparent hover:border-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors active:scale-95 duration-100 p-2 border-2 border-transparent hover:border-primary">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 md:pt-8 px-margin-mobile md:px-margin-desktop md:ml-64 pb-24 md:pb-8">
+<header class="mb-8 flex justify-between items-end border-b-4 border-primary pb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase text-shadow-neon">Infrastructure</h2>
+<p class="font-metric-sm text-metric-sm text-on-surface mt-2 uppercase bg-surface-variant inline-block px-2 py-1 border-2 border-outline">Live Device Telemetry</p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="px-4 py-2 bg-background border-4 border-primary text-primary font-metric-sm text-metric-sm uppercase hover:bg-primary hover:text-on-primary transition-colors shadow-brutal">Refresh Sync</button>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Crowd Metrics (Span 8) -->
+<section class="md:col-span-8 brutal-card p-6 flex flex-col gap-4 border-4 border-outline relative">
+<div class="absolute top-0 right-0 w-4 h-4 border-b-4 border-l-4 border-outline bg-surface"></div>
+<div class="flex justify-between items-start">
+<h3 class="font-body-md text-body-md text-on-surface uppercase tracking-wider bg-surface-variant px-2 py-1 border-2 border-outline">Occupancy vs Capacity</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-background text-neon-green font-metric-sm text-metric-sm border-2 border-neon-green shadow-brutal-green">LIVE</span>
+</div>
+</div>
+<div class="flex-grow flex items-end justify-between border-b-4 border-outline pb-2 mt-4 relative h-64">
+<!-- Faux Chart Bars with Neon Gradients -->
+<div class="w-[8%] bg-gradient-to-t from-primary/20 to-primary h-[30%] hover:brightness-125 transition-all cursor-crosshair group relative border-2 border-primary">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 bg-background p-2 text-metric-sm text-primary font-metric-sm pointer-events-none z-10 border-4 border-primary shadow-brutal">SecA:30%</div>
+</div>
+<div class="w-[8%] bg-gradient-to-t from-secondary/20 to-secondary h-[60%] hover:brightness-125 transition-all cursor-crosshair border-2 border-secondary"></div>
+<div class="w-[8%] bg-gradient-to-t from-neon-yellow/20 to-neon-yellow h-[85%] hover:brightness-125 transition-all cursor-crosshair border-2 border-neon-yellow"></div>
+<div class="w-[8%] bg-gradient-to-t from-neon-pink/20 to-neon-pink h-[95%] hover:brightness-125 transition-all cursor-crosshair border-2 border-neon-pink shadow-[0_0_15px_rgba(255,0,127,0.5)]"></div>
+<div class="w-[8%] bg-gradient-to-t from-primary/20 to-primary h-[70%] hover:brightness-125 transition-all cursor-crosshair border-2 border-primary"></div>
+<div class="w-[8%] bg-gradient-to-t from-primary/20 to-primary h-[40%] hover:brightness-125 transition-all cursor-crosshair border-2 border-primary"></div>
+<div class="w-[8%] bg-gradient-to-t from-primary/20 to-primary h-[20%] hover:brightness-125 transition-all cursor-crosshair border-2 border-primary"></div>
+<!-- Threshold Line -->
+<div class="absolute top-[15%] left-0 w-full border-t-4 border-dashed border-neon-pink pointer-events-none"></div>
+<span class="absolute top-[15%] right-0 -translate-y-full text-neon-pink font-label-caps text-label-caps bg-background border-2 border-neon-pink px-2 py-1 shadow-brutal-pink">MAX CAP</span>
+</div>
+<div class="flex justify-between text-on-surface font-label-caps text-label-caps uppercase mt-2">
+<span class="border-2 border-outline px-1 bg-surface-variant">Gate 1</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">Gate 2</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">Gate 3</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">Main</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">East</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">West</span>
+<span class="border-2 border-outline px-1 bg-surface-variant">VIP</span>
+</div>
+</section>
+<!-- Quick Stats (Span 4) -->
+<section class="md:col-span-4 flex flex-col gap-gutter">
+<div class="brutal-card p-4 flex items-center justify-between border-4 border-primary shadow-brutal relative overflow-hidden group hover:bg-primary/10 transition-colors">
+<div class="absolute top-0 right-0 w-8 h-8 bg-primary -rotate-45 translate-x-4 -translate-y-4"></div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface uppercase bg-surface px-1 border-2 border-primary inline-block">TOTAL OCCUPANCY</p>
+<p class="font-metric-lg text-metric-lg text-primary mt-2 text-shadow-neon">42,891 <span class="text-on-surface text-metric-sm opacity-50">/ 50k</span></p>
+</div>
+<span class="material-symbols-outlined text-4xl text-primary drop-shadow-[0_0_8px_rgba(77,251,255,0.8)]">groups</span>
+</div>
+<div class="brutal-card p-4 flex items-center justify-between border-4 border-neon-pink shadow-brutal-pink relative overflow-hidden group hover:bg-neon-pink/10 transition-colors">
+<div class="absolute top-0 left-0 w-full h-1 bg-neon-pink"></div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface uppercase bg-surface px-1 border-2 border-neon-pink inline-block">HARDWARE ALERTS</p>
+<p class="font-metric-lg text-metric-lg text-neon-pink mt-2 drop-shadow-[0_0_8px_rgba(255,0,127,0.8)]">3 CRITICAL</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-neon-pink drop-shadow-[0_0_8px_rgba(255,0,127,0.8)]">warning</span>
+</div>
+<div class="brutal-card p-4 flex items-center justify-between border-4 border-neon-green shadow-brutal-green relative overflow-hidden group hover:bg-neon-green/10 transition-colors">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface uppercase bg-surface px-1 border-2 border-neon-green inline-block">NETWORK STATUS</p>
+<p class="font-metric-lg text-metric-lg text-neon-green mt-2 drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]">NOMINAL</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-neon-green drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]">wifi</span>
+</div>
+</section>
+<!-- Hardware Grid (Span 12) -->
+<section class="md:col-span-12 mt-8">
+<h3 class="font-metric-sm text-metric-sm text-primary mb-4 uppercase tracking-widest border-b-4 border-primary pb-2 inline-block shadow-[4px_4px_0px_0px_rgba(77,251,255,0.2)]">Hardware Nodes</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mt-4">
+<!-- Card 1 -->
+<div class="brutal-card p-4 border-4 border-neon-green shadow-brutal-green hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(57,255,20,1)] transition-all cursor-pointer group bg-surface relative">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-neon-green border-2 border-neon-green p-1">router</span>
+<span class="px-2 py-1 bg-neon-green text-background font-label-caps text-label-caps font-bold">ONLINE</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">AP-Sector-Alpha</h4>
+<p class="font-label-caps text-label-caps text-outline mt-1 uppercase">WiFi Access Point</p>
+<div class="mt-4 pt-4 border-t-2 border-dashed border-neon-green flex justify-between font-metric-sm text-metric-sm">
+<span class="text-on-surface">CLIENTS:</span>
+<span class="text-neon-green font-bold text-shadow-neon">1,204</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="brutal-card p-4 border-4 border-neon-yellow shadow-brutal-yellow hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(204,255,0,1)] transition-all cursor-pointer group bg-surface relative">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-neon-yellow border-2 border-neon-yellow p-1">nfc</span>
+<span class="px-2 py-1 bg-neon-yellow text-background font-label-caps text-label-caps font-bold animate-pulse">WARN</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Turnstile-Gate-3</h4>
+<p class="font-label-caps text-label-caps text-outline mt-1 uppercase">RFID Scanner</p>
+<div class="mt-4 pt-4 border-t-2 border-dashed border-neon-yellow flex justify-between font-metric-sm text-metric-sm">
+<span class="text-on-surface">LATENCY:</span>
+<span class="text-neon-yellow font-bold">450ms</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="brutal-card p-4 border-4 border-neon-green shadow-brutal-green hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(57,255,20,1)] transition-all cursor-pointer group bg-surface relative">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-neon-green border-2 border-neon-green p-1">tv</span>
+<span class="px-2 py-1 bg-neon-green text-background font-label-caps text-label-caps font-bold">ONLINE</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Sign-Concourse-B</h4>
+<p class="font-label-caps text-label-caps text-outline mt-1 uppercase">Digital Signage</p>
+<div class="mt-4 pt-4 border-t-2 border-dashed border-neon-green flex justify-between font-metric-sm text-metric-sm">
+<span class="text-on-surface">SYNC:</span>
+<span class="text-neon-green font-bold">IN-SYNC</span>
+</div>
+</div>
+<!-- Card 4 (Offline) -->
+<div class="brutal-card p-4 border-4 border-neon-pink shadow-brutal-pink bg-surface hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(255,0,127,1)] transition-all cursor-pointer group relative overflow-hidden">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0iI2ZmMDBmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIj48L3BhdGg+Cjwvc3ZnPg==')] opacity-50 pointer-events-none"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<span class="material-symbols-outlined text-neon-pink border-2 border-neon-pink p-1 bg-surface">videocam_off</span>
+<span class="px-2 py-1 bg-neon-pink text-background font-label-caps text-label-caps font-bold shadow-[0_0_10px_rgba(255,0,127,0.8)]">OFFLINE</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold text-neon-pink relative z-10 drop-shadow-[0_0_5px_rgba(255,0,127,0.5)]">Cam-VIP-Entrance</h4>
+<p class="font-label-caps text-label-caps text-outline mt-1 uppercase relative z-10 bg-surface inline-block">Security Camera</p>
+<div class="mt-4 pt-4 border-t-4 border-neon-pink flex justify-between font-metric-sm text-metric-sm relative z-10">
+<span class="text-on-surface bg-surface px-1">STATUS:</span>
+<span class="text-neon-pink font-bold text-xl drop-shadow-[0_0_5px_rgba(255,0,127,0.8)]">FAIL</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 md:hidden bg-surface border-t-4 border-primary shadow-[0_-4px_0px_0px_rgba(77,251,255,0.5)]">
+<a class="flex flex-col items-center justify-center text-on-surface hover:text-primary transition-transform active:scale-90 font-label-caps text-label-caps p-2 border-2 border-transparent hover:border-primary" href="#">
+<span class="material-symbols-outlined mb-1">map</span>
+            MAP
+        </a>
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary py-2 px-4 transition-transform active:scale-90 font-label-caps text-label-caps font-bold shadow-brutal border-2 border-on-primary" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">router</span>
+            INFRA
+        </a>
+<a class="flex flex-col items-center justify-center text-neon-pink hover:bg-neon-pink hover:text-background transition-colors active:scale-90 font-label-caps text-label-caps p-2 border-2 border-transparent hover:border-neon-pink" href="#">
+<span class="material-symbols-outlined mb-1">emergency</span>
+            SOS
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface hover:text-primary transition-transform active:scale-90 font-label-caps text-label-caps p-2 border-2 border-transparent hover:border-primary" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            USER
+        </a>
+</nav>
+</body></html>

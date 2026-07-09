@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArenaOS - Fan Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#22d3ee",
+                      "error": "#ffb4ab",
+                      "surface": "#0c1324",
+                      "outline": "#859397",
+                      "on-primary-fixed": "#001f25",
+                      "surface-container-lowest": "#070d1f",
+                      "border-slate": "#1e293b",
+                      "surface-variant": "#2e3447",
+                      "primary": "#8aebff",
+                      "outline-variant": "#3c494c",
+                      "inverse-primary": "#006877",
+                      "surface-container": "#191f31",
+                      "on-error": "#690005",
+                      "tertiary-container": "#ffaaaf",
+                      "on-tertiary-fixed": "#40000d",
+                      "on-secondary-container": "#00311f",
+                      "error-container": "#93000a",
+                      "secondary-fixed": "#6ffbbe",
+                      "tertiary-fixed": "#ffdadb",
+                      "primary-fixed": "#a2eeff",
+                      "critical-rose": "#f43f5e",
+                      "on-primary-container": "#005763",
+                      "surface-tint": "#2fd9f4",
+                      "on-secondary": "#003824",
+                      "surface-container-high": "#23293c",
+                      "active-cyan": "#22d3ee",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-secondary-fixed": "#002113",
+                      "surface-bright": "#33394c",
+                      "on-primary-fixed-variant": "#004e5a",
+                      "background": "#0c1324",
+                      "inverse-surface": "#dce1fb",
+                      "surface-glass": "rgba(15, 23, 42, 0.5)",
+                      "on-error-container": "#ffdad6",
+                      "on-surface": "#dce1fb",
+                      "tertiary": "#ffd2d3",
+                      "warning-amber": "#f59e0b",
+                      "surface-container-highest": "#2e3447",
+                      "surface-dim": "#0c1324",
+                      "on-tertiary-fixed-variant": "#92002a",
+                      "on-surface-variant": "#bbc9cd",
+                      "secondary-fixed-dim": "#4edea3",
+                      "secondary-container": "#00a572",
+                      "surface-container-low": "#151b2d",
+                      "on-tertiary": "#67001b",
+                      "tertiary-fixed-dim": "#ffb2b7",
+                      "status-emerald": "#34d399",
+                      "primary-fixed-dim": "#2fd9f4",
+                      "inverse-on-surface": "#2a3043",
+                      "secondary": "#4edea3",
+                      "on-background": "#dce1fb",
+                      "on-tertiary-container": "#a0002f",
+                      "on-primary": "#00363e",
+                      "neon-cyan": "#00f3ff",
+                      "neon-pink": "#ff00ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "none": "0px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "metric-sm": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["JetBrains Mono"],
+                      "headline-lg": ["JetBrains Mono"],
+                      "metric-lg": ["JetBrains Mono"],
+                      "display-lg": ["JetBrains Mono"],
+                      "body-md": ["JetBrains Mono"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "metric-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "metric-lg": ["20px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["10px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased pb-[100px] md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface-container-low border-b-4 border-neon-cyan shadow-[0_4px_0_0_#00f3ff]">
+<div class="font-display-lg text-display-lg text-neon-cyan uppercase tracking-tighter" style="font-size: 24px;">ArenaOS</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-neon-cyan hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 cursor-pointer p-2 rounded-none border-2 border-transparent hover:border-neon-cyan" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-neon-cyan hover:bg-surface-variant/50 transition-colors active:scale-95 duration-100 cursor-pointer p-2 rounded-none border-2 border-transparent hover:border-neon-cyan" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop mx-auto max-w-container-max grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Search Header -->
+<div class="col-span-4 md:col-span-12 mb-4">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neon-cyan" data-icon="search">search</span>
+<input class="w-full bg-surface-container border-2 border-neon-cyan rounded-none py-3 pl-10 pr-4 text-on-surface focus:outline-none focus:border-neon-cyan focus:ring-0 transition-all font-body-md placeholder-on-surface-variant shadow-[4px_4px_0_0_#00f3ff]" placeholder="Search gates, concessions..." type="text"/>
+</div>
+</div>
+<!-- Dynamic Alerts Banner -->
+<div class="col-span-4 md:col-span-12 mb-4">
+<div class="bg-surface-glass backdrop-blur-md border-2 border-warning-amber rounded-none p-4 flex items-start gap-3 shadow-[4px_4px_0_0_#f59e0b]">
+<span class="material-symbols-outlined text-warning-amber mt-0.5" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h3 class="font-metric-sm text-metric-sm text-warning-amber mb-1 uppercase tracking-wider">Heavy Traffic Alert</h3>
+<p class="font-body-md text-sm text-on-surface">Expect 15min delays at Gate C due to high volume. Consider using Gate A or D.</p>
+</div>
+</div>
+</div>
+<!-- Match Ticket Card -->
+<div class="col-span-4 md:col-span-8 lg:col-span-6 mb-4">
+<div class="bg-surface-container-high/80 backdrop-blur-md border-4 border-neon-cyan rounded-none overflow-hidden flex flex-col h-full relative shadow-[8px_8px_0_0_#00f3ff]">
+<!-- Ticket Header Image -->
+<div class="h-32 w-full relative border-b-4 border-neon-cyan">
+<img class="w-full h-full object-cover absolute inset-0" data-alt="A highly detailed, cinematic photograph of a massive, modern sports arena at night, illuminated by dramatic cyan and deep blue floodlights. The dark neo-brutalist architecture is visible in the background, conveying a high-stakes, professional atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3lBwurvBPIFD5XwKBIbaFO_xPIiRBT25J0AQckydHfO5VLBNCO96ND0gSNFhv-fkHi30CE5S0ONZhPUQcCN-TM16B04xW1HWvmLet5_lmtEJjzqzchicn8KyY_N4Jvi6egAgzTDBb_l4Hu1Gb97QEIpeiBNobtyVE7aaeg3YiaWU5mbWeISNrWAB_B1ARRJY4pHgYDNYi2Kk3_NpjtBLQRDaXzLFpWX5W5zYoOM-EQHKNpXi1rqazffy-cRJTFhyxDpXhG8-leuqa"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high to-transparent"></div>
+<div class="absolute bottom-4 left-4 z-10">
+<span class="font-label-caps text-label-caps bg-neon-cyan text-surface-container-lowest px-2 py-1 rounded-none border-2 border-surface-container-lowest uppercase shadow-[2px_2px_0_0_#070d1f]">Active Pass</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-neon-cyan mb-1 uppercase tracking-tight">Championship Finals</h2>
+<p class="font-body-md text-on-surface-variant text-sm">Main Event • 20:00 Local</p>
+</div>
+<span class="material-symbols-outlined text-neon-cyan" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-8">
+<div>
+<p class="font-label-caps text-label-caps text-neon-cyan mb-1 uppercase">Section</p>
+<p class="font-metric-lg text-metric-lg text-on-surface">102</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-neon-cyan mb-1 uppercase">Row</p>
+<p class="font-metric-lg text-metric-lg text-on-surface">B</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-neon-cyan mb-1 uppercase">Seat</p>
+<p class="font-metric-lg text-metric-lg text-neon-cyan text-primary">12</p>
+</div>
+</div>
+<!-- Simulated Barcode/NFC -->
+<div class="mt-auto">
+<div class="bg-surface p-4 border-2 border-neon-cyan rounded-none flex flex-col items-center justify-center cursor-pointer hover:bg-neon-cyan/10 transition-colors group shadow-[4px_4px_0_0_#00f3ff]">
+<span class="material-symbols-outlined text-neon-cyan transition-colors text-4xl mb-2" data-icon="contactless">contactless</span>
+<p class="font-metric-sm text-metric-sm text-neon-cyan text-center uppercase tracking-wider">Tap or Scan at Gate</p>
+<div class="w-full h-12 flex gap-1 mt-3 opacity-80 justify-center">
+<!-- Fake barcode bars -->
+<div class="w-1 bg-neon-cyan h-full"></div>
+<div class="w-2 bg-neon-cyan h-full"></div>
+<div class="w-1 bg-neon-cyan h-full"></div>
+<div class="w-3 bg-neon-cyan h-full"></div>
+<div class="w-1 bg-neon-cyan h-full"></div>
+<div class="w-2 bg-neon-cyan h-full"></div>
+<div class="w-1 bg-neon-cyan h-full"></div>
+<div class="w-4 bg-neon-cyan h-full"></div>
+<div class="w-1 bg-neon-cyan h-full"></div>
+<div class="w-2 bg-neon-cyan h-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Widgets Column -->
+<div class="col-span-4 md:col-span-4 lg:col-span-6 grid grid-cols-2 gap-4 content-start">
+<!-- Weather Widget -->
+<div class="col-span-2 sm:col-span-1 md:col-span-2 lg:col-span-1 bg-surface-glass backdrop-blur-md border-2 border-neon-cyan rounded-none p-4 shadow-[4px_4px_0_0_#00f3ff]">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-caps text-label-caps text-neon-cyan uppercase">Local Conditions</span>
+<span class="material-symbols-outlined text-neon-cyan" data-icon="partly_cloudy_day">partly_cloudy_day</span>
+</div>
+<div class="flex items-baseline gap-2 mb-2">
+<span class="font-display-lg text-display-lg text-on-surface" style="font-size: 36px;">24°</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant uppercase">Clear</span>
+</div>
+<div class="flex gap-4">
+<div>
+<p class="font-label-caps text-label-caps text-neon-cyan uppercase">Wind</p>
+<p class="font-metric-sm text-metric-sm">12 km/h</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-neon-cyan uppercase">Humidity</p>
+<p class="font-metric-sm text-metric-sm">45%</p>
+</div>
+</div>
+</div>
+<!-- Travel Widget -->
+<div class="col-span-2 sm:col-span-1 md:col-span-2 lg:col-span-1 bg-surface-glass backdrop-blur-md border-2 border-neon-cyan rounded-none p-4 shadow-[4px_4px_0_0_#00f3ff]">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-caps text-label-caps text-neon-cyan uppercase">Transit</span>
+<span class="material-symbols-outlined text-neon-cyan" data-icon="subway">subway</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-none bg-status-emerald border border-on-surface"></div>
+<span class="font-metric-sm text-metric-sm uppercase">Line Red</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-neon-cyan">5 min</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-none bg-warning-amber border border-on-surface"></div>
+<span class="font-metric-sm text-metric-sm uppercase">Line Blue</span>
+</div>
+<span class="font-metric-sm text-metric-sm text-neon-cyan">12 min</span>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-transparent border-2 border-neon-cyan text-neon-cyan font-metric-sm text-metric-sm rounded-none hover:bg-neon-cyan hover:text-surface-container-lowest transition-colors uppercase shadow-[2px_2px_0_0_#00f3ff]">View Map</button>
+</div>
+</div>
+</main>
+<!-- Floating SOS Button -->
+<div class="fixed bottom-24 right-4 z-[60] md:bottom-8 md:right-8">
+<button aria-label="Emergency SOS" class="w-16 h-16 bg-surface-container-lowest text-neon-pink rounded-none flex items-center justify-center shadow-[4px_4px_0_0_#ff00ff] border-4 border-neon-pink hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all animate-pulse">
+<span class="material-symbols-outlined text-3xl" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 md:hidden bg-surface-container-highest/90 backdrop-blur-xl border-t-4 border-neon-cyan shadow-[0_-4px_0_0_#00f3ff]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-neon-cyan transition-transform active:scale-90">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="font-label-caps text-label-caps uppercase">Live Map</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-neon-cyan text-surface-container-lowest border-2 border-surface-container-lowest rounded-none py-2 px-4 transition-transform active:scale-90 shadow-[2px_2px_0_0_#00f3ff]">
+<span class="material-symbols-outlined mb-1" data-icon="assignment">assignment</span>
+<span class="font-label-caps text-label-caps uppercase">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-neon-pink hover:text-white transition-transform active:scale-90">
+<span class="material-symbols-outlined mb-1" data-icon="emergency">emergency</span>
+<span class="font-label-caps text-label-caps uppercase">SOS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-neon-cyan transition-transform active:scale-90">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps uppercase">Profile</span>
+</div>
+</nav>
+</body></html>
