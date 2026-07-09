@@ -1,6 +1,6 @@
 import { getSnapshot } from '@/lib/simulation';
 
-// Serverless-safe: each SSE connection runs its own tick loop and cleans up on disconnect
+// Serverless-safe: streams live digital-twin states read from Upstash Redis cache via getSnapshot()
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
