@@ -22,7 +22,8 @@
     "zustand": "^4.5.4",
     "@arenaos/db": "workspace:*",
     "@arenaos/ui": "workspace:*",
-    "@arenaos/lib": "workspace:*"
+    "@arenaos/lib": "workspace:*",
+    "@clerk/nextjs": "^6.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.9",
