@@ -6,7 +6,7 @@ This roadmap governs the migration of the ArenaOS monorepo to a unified full-sta
 ## Phases
 
 - [x] **Phase 1: Cleanup & Database Setup** - Delete python backend and configure Neon serverless Postgres & PostGIS schema. (completed 2026-07-09)
-- [ ] **Phase 2: Gemini AI Command Gateway** - Port Gemini client gateway and schema validations to TypeScript Next.js route handlers.
+- [x] **Phase 2: Gemini AI Command Gateway** - Port Gemini client gateway and schema validations to TypeScript Next.js route handlers. (completed 2026-07-09)
 - [ ] **Phase 3: Telemetry Stream & Simulation** - Implement Server-Sent Events (SSE) using Upstash Redis to push crowd ingress simulation data.
 - [ ] **Phase 4: Deployment & Verification** - Deploy the unified application to Vercel and verify real-time routing under production serverless constraints.
 
@@ -37,7 +37,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: Integrate `@google/genai` SDK and write validation schemas.
+- [x] 02-01: Integrate `@google/genai` SDK and write validation schemas.
 - [ ] 02-02: Build the `/api/ai/command` endpoint with guardrails.
 
 ### Phase 3: Telemetry Stream & Simulation
@@ -74,6 +74,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Cleanup & Database | 2/2 | Complete    | 2026-07-09 |
-| 2. AI Command Gateway | 0/2 | Not started | - |
+| 2. AI Command Gateway | 1/1 | Complete   | 2026-07-09 |
 | 3. Telemetry & Sim | 0/2 | Not started | - |
 | 4. Deployment | 0/1 | Not started | - |
