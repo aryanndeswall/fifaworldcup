@@ -1,5 +1,4 @@
-import { db } from '@/lib/db';
-import { zones, gates, turnstiles } from '@/lib/db/schema';
+import { db, zones, gates, turnstiles } from '@arenaos/db';
 
 // Simulation state stored in-memory (resets on cold starts — acceptable for demo)
 // ponytail: In production this would live in Upstash Redis

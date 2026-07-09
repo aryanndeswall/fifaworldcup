@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { processCommand } from '../lib/gemini';
+import { processCommand } from '@arenaos/lib';
 
 async function runTests() {
   console.log('Running Gemini Command Gateway tests...');

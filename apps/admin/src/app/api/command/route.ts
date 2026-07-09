@@ -1,6 +1,5 @@
-import { db } from '@/lib/db';
-import { incidents, gates, zones } from '@/lib/db/schema';
-import { processCommand } from '@/lib/gemini';
+import { db, incidents, gates, zones } from '@arenaos/db';
+import { processCommand } from '@arenaos/lib';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 

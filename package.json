@@ -4,10 +4,10 @@
   "private": true,
   "description": "ArenaOS FIFA World Cup 2026 Smart Stadium Operations Platform",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "pnpm --filter @arenaos/admin dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter @arenaos/admin start",
+    "lint": "pnpm -r lint"
   },
   "dependencies": {
     "@google/genai": "^2.10.0",
