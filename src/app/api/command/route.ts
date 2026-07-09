@@ -45,12 +45,28 @@ export async function POST(request: Request) {
 
     // Apply database updates
     if (action.incident) {
+      // Resolve zoneId: the AI may return a gate ID (e.g. "Gate 3") or zone ID (e.g. "Zone A").
+      // Validate it exists in zones; if it's a gate, look up its parent zone instead.
+      let resolvedZoneId: string | null = null;
+      const extractedId = action.incident.zoneId;
+      if (extractedId) {
+        const matchedZone = await db.select().from(zones).where(eq(zones.id, extractedId)).limit(1);
+        if (matchedZone.length > 0) {
+          resolvedZoneId = extractedId;
+        } else {
+          const matchedGate = await db.select().from(gates).where(eq(gates.id, extractedId)).limit(1);
+          if (matchedGate.length > 0) {
+            resolvedZoneId = matchedGate[0].zoneId;
+          }
+        }
+      }
+
       await db.insert(incidents).values({
         id: crypto.randomUUID(),
         title: action.incident.title,
         category: action.incident.category,
         severity: action.incident.severity,
-        zoneId: action.incident.zoneId,
+        zoneId: resolvedZoneId,
         description: action.incident.description,
         status: 'active',
         createdAt: new Date(),
