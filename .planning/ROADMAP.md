@@ -8,7 +8,7 @@ This roadmap governs the migration of the ArenaOS monorepo to a split two-app ar
 - [x] **Phase 1: Cleanup & Database Setup** - Delete python backend and configure Neon serverless Postgres & PostGIS schema. (completed 2026-07-09)
 - [x] **Phase 2: Gemini AI Command Gateway** - Port Gemini client gateway and schema validations to TypeScript Next.js route handlers. (completed 2026-07-09)
 - [x] **Phase 3: Telemetry Stream & Simulation** - Implement Server-Sent Events (SSE) using Upstash Redis to push crowd ingress simulation data. (completed 2026-07-09)
-- [ ] **Phase 4: Deployment & Verification** - Deploy the unified application to Vercel and verify real-time routing under production serverless constraints.
+- [x] **Phase 4: Deployment & Verification** - Deploy the unified application to Vercel and verify real-time routing under production serverless constraints. (completed 2026-07-09)
 - [ ] **Phase 5: Monorepo Restructure & Auth** - Restructure into `apps/fan/` + `apps/admin/` pnpm workspace, add Clerk auth to admin, split Neon DB roles, add Upstash Redis.
 
 ## Phase Details
@@ -65,7 +65,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 04-01: Configure production environment variables, deploy to Vercel, and run validation.
+- [x] 04-01: Configure production environment variables, deploy to Vercel, and run validation.
 
 ### Phase 5: Monorepo Restructure & Auth
 **Goal**: Split into two independent Vercel deployments (fan + admin) from one pnpm monorepo, with Clerk auth protecting all admin routes.
@@ -95,5 +95,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Cleanup & Database | 2/2 | Complete    | 2026-07-09 |
 | 2. AI Command Gateway | 1/1 | Complete    | 2026-07-09 |
 | 3. Telemetry & Sim | 1/0 | Complete    | 2026-07-09 |
-| 4. Deployment | 0/1 | Not started | - |
+| 4. Deployment | 1/1 | Complete   | 2026-07-09 |
 | 5. Monorepo Restructure & Auth | 0/3 | Not started | - |
