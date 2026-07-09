@@ -4,13 +4,22 @@ import * as schema from './schema';
 
 export * from './schema';
 
-if (!process.env.DATABASE_URL) {
+const dbUrl = process.env.DATABASE_URL;
+const readonlyDbUrl = process.env.DATABASE_READONLY_URL || dbUrl;
+
+if (!dbUrl) {
   throw new Error('DATABASE_URL is not defined in the environment variables');
 }
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL.includes('neon.tech') ? { rejectUnauthorized: false } : false,
+const writePool = new Pool({
+  connectionString: dbUrl,
+  ssl: dbUrl.includes('neon.tech') ? { rejectUnauthorized: false } : false,
 });
 
-export const db = drizzle(pool, { schema });
+const readPool = new Pool({
+  connectionString: readonlyDbUrl,
+  ssl: readonlyDbUrl.includes('neon.tech') ? { rejectUnauthorized: false } : false,
+});
+
+export const db = drizzle(writePool, { schema });
+export const dbReadonly = drizzle(readPool, { schema });
