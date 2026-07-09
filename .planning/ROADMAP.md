@@ -23,7 +23,7 @@ This roadmap governs the migration of the ArenaOS monorepo to a unified full-sta
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: Delete python backend and update monorepo configs.
+- [x] 01-01: Delete python backend and update monorepo configs.
 - [ ] 01-02: Configure Neon serverless database connectivity and PostGIS schemas.
 
 ### Phase 2: Gemini AI Command Gateway
@@ -73,7 +73,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Cleanup & Database | 0/2 | Not started | - |
+| 1. Cleanup & Database | 1/2 | In Progress|  |
 | 2. AI Command Gateway | 0/2 | Not started | - |
 | 3. Telemetry & Sim | 0/2 | Not started | - |
 | 4. Deployment | 0/1 | Not started | - |
