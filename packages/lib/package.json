@@ -1,0 +1,13 @@
+{
+  "name": "@arenaos/lib",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": {
+    "@google/genai": "^2.10.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}
