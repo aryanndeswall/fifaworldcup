@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:verify": "tsx src/tests/production-verify.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.10.0",
@@ -33,6 +34,7 @@
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.4",
+    "tsx": "^4.7.0",
     "typescript": "^5.4.5"
   }
 }
