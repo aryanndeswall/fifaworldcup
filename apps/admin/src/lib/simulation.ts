@@ -27,7 +27,7 @@ export interface TelemetrySnapshot {
   };
 }
 
-function congestionLevel(pct: number): TelemetrySnapshot['zones'][0]['congestionLevel'] {
+export function congestionLevel(pct: number): TelemetrySnapshot['zones'][0]['congestionLevel'] {
   if (pct >= 95) return 'critical';
   if (pct >= 80) return 'congested';
   if (pct >= 60) return 'elevated';
@@ -87,7 +87,7 @@ async function saveSimulationState(state: Record<string, { occupancy: number; th
   }
 }
 
-function tickSimulation(state: Record<string, { occupancy: number; throughput: number; status: string }>) {
+export function tickSimulation(state: Record<string, { occupancy: number; throughput: number; status: string }>) {
   for (const id of Object.keys(state)) {
     const s = state[id];
     const delta = Math.floor(Math.random() * 80) - 35; // -35 to +45

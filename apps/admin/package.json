@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "tsx src/tests/run-all.ts",
     "test:verify": "tsx src/tests/production-verify.test.ts"
   },
   "dependencies": {
