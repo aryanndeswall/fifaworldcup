@@ -1,0 +1,41 @@
+# Requirements: Milestone v2.0 (Operations & Visuals)
+
+## Scoped Requirements
+
+### 1. Interactive GIS Maps (MAP)
+- [ ] **MAP-01**: Integrate `react-map-gl` and vector tile rendering for stadium coordinates.
+- [ ] **MAP-02**: Plot turnstile nodes as pulsing markers glowing colored by occupancy status.
+- [ ] **MAP-03**: Render animated route path coordination coordinates.
+
+### 2. Animated UI Redesign (UI)
+- [ ] **UI-01**: Restyle dashboards using `ui-ux-pro-max` custom design guidelines and tokens.
+- [ ] **UI-02**: Implement smooth Framer Motion drawers and alerts overlay transitions.
+- [ ] **UI-03**: Integrate click/hover active micro-animations on interactive UI nodes.
+
+### 3. Ingress Analytics Charts (CHARTS)
+- [ ] **CHARTS-01**: Render client-side area chart showing real-time turnstile throughput rates.
+- [ ] **CHARTS-02**: Render bar chart showing capacity distribution across stadium zones.
+
+### 4. Reactive Volunteer Dispatch (DISPATCH)
+- [ ] **DISPATCH-01**: Sync task checklists reactively using Zustand SSE bindings.
+
+## Future Requirements (Deferred)
+- **3D Stadium Models** — Defer rendering full WebGL 3D meshes to v3.0.
+- **Multilingual Support** — Coordinate interface translations deferred.
+
+## Out of Scope
+- **Dedicated WebSocket Servers** — Telemetry pushes strictly leverage stateless SSE and caching.
+
+## Traceability Matrix
+
+| Requirement ID | Phase | Plan | Verified |
+|----------------|-------|------|----------|
+| MAP-01         | —     | —    | No       |
+| MAP-02         | —     | —    | No       |
+| MAP-03         | —     | —    | No       |
+| UI-01          | —     | —    | No       |
+| UI-02          | —     | —    | No       |
+| UI-03          | —     | —    | No       |
+| CHARTS-01      | —     | —    | No       |
+| CHARTS-02      | —     | —    | No       |
+| DISPATCH-01    | —     | —    | No       |
