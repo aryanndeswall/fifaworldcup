@@ -4,10 +4,7 @@ import * as schema from './schema';
 
 export * from './schema';
 
-const dbUrl = process.env.DATABASE_URL;
-if (!dbUrl) {
-  throw new Error('DATABASE_URL is not defined in the environment variables');
-}
+const dbUrl = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/arenaos';
 
 const readonlyDbUrl = process.env.DATABASE_READONLY_URL || dbUrl;
 

@@ -9,23 +9,24 @@ Following a transition to the **Ultra-Pruned Ponytail Stack**, the codebase will
 ## Core Value
 A unified, real-time command dashboard that uses Gemini AI to translate natural language coordinator requests into structured, validated incidents and crowd redirection actions, synchronized instantly across stadium screens.
 
----
-
 ## Requirements
 
 ### Validated
 *(Capability exists in current code structures and has been verified)*
-- ✓ **UI-RAY**: Interactive canvas rays and base styling structures on the frontend dashboard ([SideRays.tsx](file:///apps/frontend/src/components/SideRays.tsx)).
-- ✓ **STORE-CROWD**: Zustand client store for crowd telemetry variables ([useCrowdStore.ts](file:///apps/frontend/src/stores/useCrowdStore.ts)).
-- ✓ **STORE-INCIDENT**: Zustand client store for incident dispatch tracking ([useIncidentStore.ts](file:///apps/frontend/src/stores/useIncidentStore.ts)).
-- ✓ **STORE-VOLUNTEER**: Zustand client store for volunteer task checklists ([useVolunteerStore.ts](file:///apps/frontend/src/stores/useVolunteerStore.ts)).
+- ✓ **UI-RAY**: Interactive canvas rays and base styling structures on the frontend dashboard ([SideRays.tsx](file:///apps/admin/src/components/SideRays.tsx)).
+- ✓ **STORE-CROWD**: Zustand client store for crowd telemetry variables ([useCrowdStore.ts](file:///apps/admin/src/stores/useCrowdStore.ts)).
+- ✓ **STORE-INCIDENT**: Zustand client store for incident dispatch tracking ([useIncidentStore.ts](file:///apps/admin/src/stores/useIncidentStore.ts)).
+- ✓ **STORE-VOLUNTEER**: Zustand client store for volunteer task checklists ([useVolunteerStore.ts](file:///apps/admin/src/stores/useVolunteerStore.ts)).
+- ✓ **STACK-MIGRATE**: Deleted Python backend (`apps/backend/`) and successfully migrated all endpoints and code logic to Next.js 15 — v1.0.
+- ✓ **DB-CONNECT**: Set up PostgreSQL connection pooling with Neon Serverless, supporting PostGIS geographical queries — v1.0.
+- ✓ **AI-COMMAND**: Ported the coordinator command processor to Next.js API routes using official `@google/genai` Node SDK and Zod validation — v1.0.
+- ✓ **REALTIME-STREAM**: Replaced python-based WebSockets with stateless SSE telemetry API route backed by Upstash Redis — v1.0.
+- ✓ **SIM-PORT**: Ported digital twin simulation loop to update stateless telemetry snapshot walks in Upstash Redis — v1.0.
+- ✓ **MONOREPO-SPLIT**: Structured pnpm monorepo splitting code into `apps/admin`, `apps/fan`, and shared packages (`@arenaos/db`, `@arenaos/ui`, `@arenaos/lib`) — v1.0.
+- ✓ **SECURITY-AUTH**: Protected admin dashboard and endpoints using Clerk auth with role-based readwrite / readonly database credentials — v1.0.
 
 ### Active
-- [ ] **STACK-MIGRATE**: Delete Python backend (`apps/backend/`) and port Gemini client, schema models, and guardrails to TypeScript inside `apps/frontend/src/app/api/ai/`.
-- [ ] **DB-CONNECT**: Set up PostgreSQL connection pooling with Neon Serverless in Next.js API routes, supporting PostGIS geographical queries.
-- [ ] **AI-COMMAND**: Port the coordinator command processor to Next.js API routes using the official `@google/genai` Node SDK and Zod for schema validation.
-- [ ] **REALTIME-STREAM**: Replace python-based WebSocket loops with a serverless-friendly mechanism (e.g. Server-Sent Events (SSE), Pusher, or Upstash Redis Pub/Sub integration) for crowd telemetry streaming.
-- [ ] **SIM-PORT**: Port or simplify the digital twin telemetry loop to run as an edge function or client-side background timer to simulate spectator ingress rates.
+- [ ] Define requirements and roadmap for Milestone v2.0 (e.g., real-time volunteer checklist dispatch, Mapbox wayfinding, and incident tracking extensions).
 
 ### Out of Scope
 - **Dedicated WebSocket Servers** — Replaced by serverless-friendly push/pull channels (SSE / polling / Upstash) to enable 100% Vercel deployment.
@@ -41,6 +42,16 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 | Serverless Postgres (Neon/Supabase) | Native PostGIS support without managing database servers. | Approved |
 | Serverless Redis (Upstash) | Connection-pooling friendly cache layer for edge functions. | Approved |
 | Server-Sent Events (SSE) / Polling | WebSockets require a persistent container. Stateless SSE or edge queries fit serverless hosting perfectly. | Approved |
+| Monorepo workspace split | Separate admin (write-db, Clerk auth) and fan (readonly-db, public) apps to enforce secure access control. | Approved |
+| Stateless Redis Telemetry | Upstash Redis REST cache replaces local process memory, enabling telemetry SSE streams in stateless serverless environments. | Approved |
+
+---
+
+## Current State
+
+Shipped version **v1.0 (MVP)** on 2026-07-10.
+- Decoupled server architecture successfully migrated to serverless Next.js 15 monorepo workspace.
+- AI Command Gateway, SSE Telemetry Stream, and Clerk integration fully validated and active on serverless.
 
 ---
 
@@ -62,4 +73,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-09 after initialization*
+*Last updated: 2026-07-11 after v1.0 milestone completion*
