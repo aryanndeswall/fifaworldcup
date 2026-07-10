@@ -26,7 +26,10 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - ✓ **SECURITY-AUTH**: Protected admin dashboard and endpoints using Clerk auth with role-based readwrite / readonly database credentials — v1.0.
 
 ### Active
-- [ ] Define requirements and roadmap for Milestone v2.0 (e.g., real-time volunteer checklist dispatch, Mapbox wayfinding, and incident tracking extensions).
+- [ ] **UI-REDESIGN**: Premium layouts for Admin and Fan dashboards with Framer Motion transitions and micro-animations.
+- [ ] **MAP-INTERACTIVE**: Interactive Mapbox components displaying real-time zone congestion and paths.
+- [ ] **CHARTS-ANALYTICS**: Live charts showing turnstile occupancy rates and throughput history.
+- [ ] **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists synchronized with the command center.
 
 ### Out of Scope
 - **Dedicated WebSocket Servers** — Replaced by serverless-friendly push/pull channels (SSE / polling / Upstash) to enable 100% Vercel deployment.
@@ -40,18 +43,20 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 |----------|-----------|---------|
 | Delete FastAPI backend | Challenge the requirement of two active servers. Merge all endpoints into Next.js 15 app router API routes to enable Vercel hosting. | Approved |
 | Serverless Postgres (Neon/Supabase) | Native PostGIS support without managing database servers. | Approved |
+| Serverless Postgres Roles | Set up read-write and read-only roles for Admin and Fan app separation. | Approved |
 | Serverless Redis (Upstash) | Connection-pooling friendly cache layer for edge functions. | Approved |
 | Server-Sent Events (SSE) / Polling | WebSockets require a persistent container. Stateless SSE or edge queries fit serverless hosting perfectly. | Approved |
 | Monorepo workspace split | Separate admin (write-db, Clerk auth) and fan (readonly-db, public) apps to enforce secure access control. | Approved |
 | Stateless Redis Telemetry | Upstash Redis REST cache replaces local process memory, enabling telemetry SSE streams in stateless serverless environments. | Approved |
+| Design Interview Gate | Conduct interactive design interviews prior to executing styling changes. | Approved |
 
 ---
 
 ## Current State
 
-Shipped version **v1.0 (MVP)** on 2026-07-10.
-- Decoupled server architecture successfully migrated to serverless Next.js 15 monorepo workspace.
-- AI Command Gateway, SSE Telemetry Stream, and Clerk integration fully validated and active on serverless.
+Active Milestone **v2.0 (Operations & Visuals)** started on 2026-07-11.
+- Shipped version **v1.0 (MVP)** on 2026-07-10.
+- Core serverless monorepo and API gateways fully functional and E2E verified.
 
 ---
 
@@ -73,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-11 after v1.0 milestone completion*
+*Last updated: 2026-07-11 after v2.0 milestone initialization*
