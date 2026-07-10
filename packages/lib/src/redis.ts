@@ -16,6 +16,10 @@ class MockRedis {
   async hgetall(key: string) {
     return this.store[key] || null;
   }
+
+  async ping() {
+    return 'PONG';
+  }
 }
 
 const url = process.env.UPSTASH_REDIS_REST_URL;
