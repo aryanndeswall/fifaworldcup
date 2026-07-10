@@ -30,12 +30,12 @@
 
 | Requirement ID | Phase | Plan | Verified |
 |----------------|-------|------|----------|
-| MAP-01         | —     | —    | No       |
-| MAP-02         | —     | —    | No       |
-| MAP-03         | —     | —    | No       |
-| UI-01          | —     | —    | No       |
-| UI-02          | —     | —    | No       |
-| UI-03          | —     | —    | No       |
-| CHARTS-01      | —     | —    | No       |
-| CHARTS-02      | —     | —    | No       |
-| DISPATCH-01    | —     | —    | No       |
+| MAP-01         | Phase 7 | —    | No       |
+| MAP-02         | Phase 7 | —    | No       |
+| MAP-03         | Phase 7 | —    | No       |
+| UI-01          | Phase 6 | —    | No       |
+| UI-02          | Phase 6 | —    | No       |
+| UI-03          | Phase 6 | —    | No       |
+| CHARTS-01      | Phase 8 | —    | No       |
+| CHARTS-02      | Phase 8 | —    | No       |
+| DISPATCH-01    | Phase 8 | —    | No       |
