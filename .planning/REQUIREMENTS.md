@@ -8,8 +8,8 @@
 - [ ] **MAP-03**: Render animated route path coordination coordinates.
 
 ### 2. Animated UI Redesign (UI)
-- [ ] **UI-01**: Restyle dashboards using `ui-ux-pro-max` custom design guidelines and tokens.
-- [ ] **UI-02**: Implement smooth Framer Motion drawers and alerts overlay transitions.
+- [x] **UI-01**: Restyle dashboards using `ui-ux-pro-max` custom design guidelines and tokens.
+- [x] **UI-02**: Implement smooth Framer Motion drawers and alerts overlay transitions.
 - [ ] **UI-03**: Integrate click/hover active micro-animations on interactive UI nodes.
 
 ### 3. Ingress Analytics Charts (CHARTS)
