@@ -12,22 +12,28 @@ body {
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(12px);
-  border: 2px solid #1e293b;
-  box-shadow: 4px 4px 0px #1e293b;
+  border: 1px solid rgba(30, 41, 59, 0.5);
   transition: all 0.2s ease-in-out;
 }
 .glass-panel:hover {
-  border-color: #00f3ff;
-  box-shadow: 4px 4px 0px #00f3ff;
-  transform: translate(-2px, -2px);
+  border-color: rgba(0, 243, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
 }
 .glass-panel-active {
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.8);
   backdrop-filter: blur(24px);
-  border: 2px solid #00f3ff;
-  box-shadow: 4px 4px 0px #00f3ff;
+  border: 1px solid #00f3ff;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.shadow-neon-cyan {
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.25);
+}
+
+.shadow-neon-pink {
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.25);
 }
 
 .map-bg {
@@ -68,15 +74,15 @@ body {
 
 /* Custom scrollbar for terminals/panels */
 ::-webkit-scrollbar {
-  width: 8px;
-  border-left: 2px solid #1e293b;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #0c1324;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
-  border: 2px solid #0c1324;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #00f3ff;
