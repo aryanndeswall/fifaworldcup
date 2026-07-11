@@ -9,6 +9,9 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        "border": "var(--border)",
+        "input": "var(--input)",
+        "ring": "var(--ring)",
         "primary-container": "#22d3ee",
         "error": "#ffb4ab",
         "surface": "#0c1324",
@@ -40,6 +43,7 @@ module.exports = {
         "surface-bright": "#33394c",
         "on-primary-fixed-variant": "#004e5a",
         "background": "#0c1324",
+        "foreground": "var(--foreground)",
         "inverse-surface": "#dce1fb",
         "surface-glass": "rgba(15, 23, 42, 0.5)",
         "on-error-container": "#ffdad6",
