@@ -18,6 +18,8 @@
 
 </details>
 
+## v2.0 Operations (Phases 6-8)
+
 ### Phase 6: Animated UI Redesign (v2.0)
 Restyle dashboards and integrate interactive Framer Motion drawer/alert overlay transitions with micro-animations.
 - **Requirements mapped:** `UI-01`, `UI-02`, `UI-03`
