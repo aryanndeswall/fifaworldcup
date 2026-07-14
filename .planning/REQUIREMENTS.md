@@ -3,7 +3,7 @@
 ## Scoped Requirements
 
 ### 1. Interactive GIS Maps (MAP)
-- [ ] **MAP-01**: Integrate `react-map-gl` and vector tile rendering for stadium coordinates.
+- [x] **MAP-01**: Integrate `react-map-gl` and vector tile rendering for stadium coordinates.
 - [ ] **MAP-02**: Plot turnstile nodes as pulsing markers glowing colored by occupancy status.
 - [ ] **MAP-03**: Render animated route path coordination coordinates.
 
@@ -30,12 +30,12 @@
 
 | Requirement ID | Phase | Plan | Verified |
 |----------------|-------|------|----------|
-| MAP-01         | Phase 7 | —    | No       |
+| MAP-01         | Phase 7 | Plan 1 | Yes      |
 | MAP-02         | Phase 7 | —    | No       |
 | MAP-03         | Phase 7 | —    | No       |
-| UI-01          | Phase 6 | —    | No       |
-| UI-02          | Phase 6 | —    | No       |
-| UI-03          | Phase 6 | —    | No       |
+| UI-01          | Phase 6 | Plan 1-3| Yes      |
+| UI-02          | Phase 6 | Plan 2 | Yes      |
+| UI-03          | Phase 6 | Plan 3 | Yes      |
 | CHARTS-01      | Phase 8 | —    | No       |
 | CHARTS-02      | Phase 8 | —    | No       |
 | DISPATCH-01    | Phase 8 | —    | No       |
