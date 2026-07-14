@@ -39,6 +39,7 @@ const testFiles = [
   'src/tests/simulation.test.ts',
   'src/tests/database.test.ts',
   'src/tests/command.test.ts',
+  'src/tests/map-dependencies.test.ts',
 ];
 
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
