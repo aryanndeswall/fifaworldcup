@@ -1,5 +1,6 @@
-import { db, zones, gates } from '@arenaos/db';
+import { db, zones, gates, incidents } from '@arenaos/db';
 import { redis } from '@arenaos/lib';
+import { eq } from 'drizzle-orm';
 
 export interface TelemetrySnapshot {
   timestamp: string;
@@ -27,6 +28,16 @@ export interface TelemetrySnapshot {
     percentFull: number;
     activeAlerts: number;
   };
+  incidents: Array<{
+    id: string;
+    title: string;
+    category: string;
+    severity: string;
+    zoneId: string | null;
+    description: string | null;
+    status: string;
+    createdAt: string;
+  }>;
 }
 
 export function congestionLevel(pct: number): TelemetrySnapshot['zones'][0]['congestionLevel'] {
@@ -170,6 +181,19 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
   const totalCapacity = dbZones.reduce((a, z) => a + z.capacity, 0);
   const activeAlerts = zoneSnapshots.filter(z => z.congestionLevel === 'congested' || z.congestionLevel === 'critical').length;
 
+  const dbIncidents = await db.select().from(incidents).where(eq(incidents.status, 'active'));
+
+  const incidentSnapshots = dbIncidents.map(inc => ({
+    id: inc.id,
+    title: inc.title,
+    category: inc.category,
+    severity: inc.severity,
+    zoneId: inc.zoneId,
+    description: inc.description,
+    status: inc.status,
+    createdAt: inc.createdAt.toISOString(),
+  }));
+
   return {
     timestamp: new Date().toISOString(),
     zones: zoneSnapshots.sort((a, b) => a.id.localeCompare(b.id)),
@@ -180,5 +204,6 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
       percentFull: totalCapacity > 0 ? Math.round((totalOccupancy / totalCapacity) * 100) : 0,
       activeAlerts,
     },
+    incidents: incidentSnapshots.sort((a, b) => a.id.localeCompare(b.id)),
   };
 }

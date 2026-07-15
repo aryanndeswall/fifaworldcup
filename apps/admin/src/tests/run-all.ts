@@ -43,6 +43,7 @@ const testFiles = [
   'src/tests/map-coordinate-seeding.test.ts',
   'src/tests/map-components.test.ts',
   'src/tests/charts.test.ts',
+  'src/tests/ingress-dispatch.test.ts',
 ];
 
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
