@@ -41,6 +41,7 @@ const testFiles = [
   'src/tests/command.test.ts',
   'src/tests/map-dependencies.test.ts',
   'src/tests/map-coordinate-seeding.test.ts',
+  'src/tests/map-components.test.ts',
 ];
 
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
