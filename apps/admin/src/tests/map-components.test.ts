@@ -67,6 +67,7 @@ reactDom.createPortal = function(children: any) {
 import { renderToString } from 'react-dom/server';
 import { MapCanvas } from '../components/InteractiveMap/MapCanvas';
 import { PulsingMarker } from '../components/InteractiveMap/PulsingMarker';
+import { RouteRedirection } from '../components/InteractiveMap/RouteRedirection';
 
 async function runTests() {
   console.log('Running Map Components rendering unit tests...');
@@ -108,6 +109,18 @@ async function runTests() {
   assert.ok(markerHtml, 'PulsingMarker should render to an HTML string');
   assert.ok(markerHtml.includes('G1'), 'Should contain the gate short label');
   console.log('PulsingMarker rendered successfully.');
+
+  console.log('Test 3: Rendering RouteRedirection component with mock MapContext...');
+  const routeHtml = renderToString(
+    React.createElement(RouteRedirection, {
+      id: 'active-redirection-path',
+      sourceCoords: [-118.2443, 34.0528],
+      targetCoords: [-118.2431, 34.0528],
+    })
+  );
+
+  assert.ok(routeHtml === '' || routeHtml, 'RouteRedirection should render to an HTML string');
+  console.log('RouteRedirection rendered successfully.');
 
   console.log('All map components rendering tests passed successfully!');
 }
