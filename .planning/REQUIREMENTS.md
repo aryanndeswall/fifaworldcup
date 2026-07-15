@@ -5,7 +5,7 @@
 ### 1. Interactive GIS Maps (MAP)
 - [x] **MAP-01**: Integrate `react-map-gl` and vector tile rendering for stadium coordinates.
 - [x] **MAP-02**: Plot turnstile nodes as pulsing markers glowing colored by occupancy status.
-- [ ] **MAP-03**: Render animated route path coordination coordinates.
+- [x] **MAP-03**: Render animated route path coordination coordinates.
 
 ### 2. Animated UI Redesign (UI)
 - [x] **UI-01**: Restyle dashboards using `ui-ux-pro-max` custom design guidelines and tokens.
@@ -32,7 +32,7 @@
 |----------------|-------|------|----------|
 | MAP-01         | Phase 7 | Plan 1 | Yes      |
 | MAP-02         | Phase 7 | Plan 3 | Yes      |
-| MAP-03         | Phase 7 | —    | No       |
+| MAP-03         | Phase 7 | Plan 4 | Yes      |
 | UI-01          | Phase 6 | Plan 1-3| Yes      |
 | UI-02          | Phase 6 | Plan 2 | Yes      |
 | UI-03          | Phase 6 | Plan 3 | Yes      |
