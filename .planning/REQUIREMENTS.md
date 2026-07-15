@@ -31,7 +31,7 @@
 | Requirement ID | Phase | Plan | Verified |
 |----------------|-------|------|----------|
 | MAP-01         | Phase 7 | Plan 1 | Yes      |
-| MAP-02         | Phase 7 | —    | No       |
+| MAP-02         | Phase 7 | Plan 2 | No       |
 | MAP-03         | Phase 7 | —    | No       |
 | UI-01          | Phase 6 | Plan 1-3| Yes      |
 | UI-02          | Phase 6 | Plan 2 | Yes      |
