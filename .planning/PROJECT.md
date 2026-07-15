@@ -25,11 +25,12 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - ✓ **MONOREPO-SPLIT**: Structured pnpm monorepo splitting code into `apps/admin`, `apps/fan`, and shared packages (`@arenaos/db`, `@arenaos/ui`, `@arenaos/lib`) — v1.0.
 - ✓ **SECURITY-AUTH**: Protected admin dashboard and endpoints using Clerk auth with role-based readwrite / readonly database credentials — v1.0.
 - ✓ **UI-REDESIGN**: Premium layouts for Admin and Fan dashboards with Framer Motion transitions and micro-animations — Phase 6
+- ✓ **MAP-INTERACTIVE**: Interactive Mapbox components displaying real-time zone congestion and animated redirection paths — Phase 7
+- ✓ **CHARTS-ANALYTICS**: Live custom SVG area charts for gate throughput and horizontal bar charts showing zone occupancy distribution overlays — Phase 8
+- ✓ **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists dynamically mapped to roles, syncing via consolidated SSE stream — Phase 8
 
 ### Active
-- [ ] **MAP-INTERACTIVE**: Interactive Mapbox components displaying real-time zone congestion and paths.
-- [ ] **CHARTS-ANALYTICS**: Live charts showing turnstile occupancy rates and throughput history.
-- [ ] **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists synchronized with the command center.
+*(None — all milestone v2.0 requirements validated)*
 
 ### Out of Scope
 - **Dedicated WebSocket Servers** — Replaced by serverless-friendly push/pull channels (SSE / polling / Upstash) to enable 100% Vercel deployment.
@@ -54,9 +55,9 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 
 ## Current State
 
-Active Milestone **v2.0 (Operations & Visuals)** started on 2026-07-11.
+Active Milestone **v2.0 (Operations & Visuals)** completed on 2026-07-16.
 - Shipped version **v1.0 (MVP)** on 2026-07-10.
-- Core serverless monorepo and API gateways fully functional and E2E verified.
+- All v2.0 operations features, digital twins, GIS mapping overlays, custom analytics SVGs, and volunteer meshes fully functional and verified.
 
 ---
 
@@ -78,4 +79,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-07-12 after Phase 6 transition*
+*Last updated: 2026-07-16 after Phase 8 completion*
