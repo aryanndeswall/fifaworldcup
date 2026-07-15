@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTelemetry } from '@/hooks/useTelemetry';
 import { DispatchDrawer } from '@/components/DispatchDrawer';
 import { useIncidentStore } from '@/stores/useIncidentStore';
+import { InteractiveMap } from '@/components/InteractiveMap';
 
 const SEVERITY_COLORS: Record<string, string> = {
   normal: '#00f3ff',
@@ -31,6 +32,8 @@ export default function OperationsCommandCenter() {
   const [actionExecuted, setActionExecuted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [selectedGateId, setSelectedGateId] = useState<string | null>(null);
+  const [redirectionInfo, setRedirectionInfo] = useState<{ sourceGateId: string; targetGateId: string } | null>(null);
   const logEndRef = useRef<HTMLDivElement>(null);
 
   const { snapshot, connected, error } = useTelemetry();
@@ -46,12 +49,32 @@ export default function OperationsCommandCenter() {
   const zones = snapshot?.zones ?? [];
   const gates = snapshot?.gates ?? [];
 
+  // Resolve gate coordinates for redirection line path animation
+  const activeRedirection = useMemo(() => {
+    if (!redirectionInfo) return null;
+    const sourceGate = gates.find(g => g.id === redirectionInfo.sourceGateId);
+    const targetGate = gates.find(g => g.id === redirectionInfo.targetGateId);
+    if (sourceGate && targetGate) {
+      return {
+        sourceCoords: [sourceGate.longitude, sourceGate.latitude] as [number, number],
+        targetCoords: [targetGate.longitude, targetGate.latitude] as [number, number],
+      };
+    }
+    return null;
+  }, [redirectionInfo, gates]);
+
+  const selectedGate = useMemo(() => {
+    if (!selectedGateId) return null;
+    return gates.find(g => g.id === selectedGateId) || null;
+  }, [selectedGateId, gates]);
+
   const executeCommandText = async (newCmd: string) => {
     if (!newCmd.trim() || isSubmitting) return;
 
     setIsSubmitting(true);
     setActionExecuted(false);
     setSuggestedAction(null);
+    setRedirectionInfo(null);
 
     setCommandLogs(prev => [
       ...prev,
@@ -100,6 +123,10 @@ export default function OperationsCommandCenter() {
         logs.push(`> Redirection plan: ${data.redirection.sourceGateId} → ${data.redirection.targetGateId}`);
         logs.push(`> ETA: ${data.redirection.estimatedTimeMinutes} min | Reason: ${data.redirection.reason.slice(0, 60)}...`);
         setSuggestedAction(`Redirect fans from ${data.redirection.sourceGateId} → ${data.redirection.targetGateId}`);
+        setRedirectionInfo({
+          sourceGateId: data.redirection.sourceGateId,
+          targetGateId: data.redirection.targetGateId
+        });
       }
 
       logs.push('> Status: Success.');
@@ -277,80 +304,102 @@ export default function OperationsCommandCenter() {
             </div>
           </div>
 
-          {/* Zone Cards Grid */}
-          <div className="flex-1 overflow-y-auto p-2">
-            <h2 className="text-[9px] font-bold text-[#00f3ff] uppercase tracking-widest mb-2 drop-shadow-[1px_1px_0_#0c1324]">Stadium Zone Telemetry</h2>
-            {zones.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-48 text-[#bbc9cd] text-xs gap-2">
-                <span className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin"></span>
-                <span>{connected ? 'Initializing simulation...' : 'Connecting to telemetry stream...'}</span>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 mb-4">
-                {zones.map(zone => (
-                  <motion.div
-                    key={zone.id}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="glass-panel p-3 rounded-none border border-cyan-500/30 cursor-pointer transition-all"
-                    style={{ borderLeftWidth: '3px', borderLeftColor: SEVERITY_COLORS[zone.congestionLevel] }}
-                  >
-                    <div className="flex justify-between items-start mb-1">
-                      <span className="text-[9px] font-bold uppercase tracking-wider" style={{ color: SEVERITY_COLORS[zone.congestionLevel] }}>
-                        {SEVERITY_LABELS[zone.congestionLevel]}
-                      </span>
-                      <span className="text-[8px] text-[#bbc9cd] font-mono">{zone.id}</span>
+          {/* Central Interactive Map Container */}
+          <div className="flex-grow relative min-h-0 w-full overflow-hidden">
+            <InteractiveMap
+              gates={gates}
+              selectedGateId={selectedGateId}
+              onSelectGate={(gate) => setSelectedGateId(gate.id)}
+              activeRedirection={activeRedirection}
+            />
+
+            {/* Floating HUD Panel: Zones Status */}
+            {zones.length > 0 && (
+              <div className="absolute top-2 left-2 w-64 glass-panel p-3 bg-[#0c1324]/85 backdrop-blur-md border-[#00f3ff]/20 rounded-none overflow-y-auto max-h-[50%] flex flex-col z-10 pointer-events-auto">
+                <h2 className="text-[9px] font-bold text-[#00f3ff] uppercase tracking-widest mb-2 border-b border-[#00f3ff]/20 pb-1">Zone Status HUD</h2>
+                <div className="flex flex-col gap-1.5 overflow-y-auto pr-1">
+                  {zones.map(zone => (
+                    <div
+                      key={zone.id}
+                      className="p-1.5 border border-cyan-500/10 hover:border-cyan-500/30 bg-[#0c1324]/40"
+                      style={{ borderLeftWidth: '3px', borderLeftColor: SEVERITY_COLORS[zone.congestionLevel] }}
+                    >
+                      <div className="flex justify-between items-center mb-0.5 text-[8px] font-mono">
+                        <span className="font-bold uppercase" style={{ color: SEVERITY_COLORS[zone.congestionLevel] }}>
+                          {SEVERITY_LABELS[zone.congestionLevel]}
+                        </span>
+                        <span className="text-[#bbc9cd]">{zone.id}</span>
+                      </div>
+                      <div className="text-[10px] font-bold text-white uppercase truncate mb-1">{zone.name}</div>
+                      <div className="w-full bg-[#1e293b] h-0.5 rounded-none mb-1">
+                        <div
+                          className="h-0.5 transition-all duration-1000 ease-out"
+                          style={{
+                            width: `${zone.percentFull}%`,
+                            backgroundColor: SEVERITY_COLORS[zone.congestionLevel],
+                          }}
+                        />
+                      </div>
+                      <div className="flex justify-between text-[8px] text-[#bbc9cd]">
+                        <span>{zone.occupancy.toLocaleString()} fans</span>
+                        <span>{zone.percentFull}% full</span>
+                      </div>
                     </div>
-                    <h3 className="text-xs font-bold text-white mb-1 uppercase truncate">{zone.name}</h3>
-                    <div className="w-full bg-[#1e293b] h-1 rounded-none mb-1.5">
-                      <div
-                        className="h-1 transition-all duration-1000 ease-out"
-                        style={{
-                          width: `${zone.percentFull}%`,
-                          backgroundColor: SEVERITY_COLORS[zone.congestionLevel],
-                        }}
-                      />
-                    </div>
-                    <div className="flex justify-between text-[9px] text-[#bbc9cd]">
-                      <span>{zone.occupancy.toLocaleString()} fans</span>
-                      <span>{zone.percentFull}% full</span>
-                    </div>
-                  </motion.div>
-                ))}
+                  ))}
+                </div>
               </div>
             )}
 
-            {/* Gate Details Table */}
-            {gates.length > 0 && (
-              <>
-                <h2 className="text-[9px] font-bold text-[#00f3ff] uppercase tracking-widest mb-2 drop-shadow-[1px_1px_0_#0c1324]">Gate Status</h2>
-                <div className="flex flex-col gap-1.5">
-                  {gates.map(gate => (
-                    <motion.div 
-                      key={gate.id} 
-                      whileHover={{ scale: 1.01 }}
-                      whileTap={{ scale: 0.99 }}
-                      className="flex items-center gap-2 p-2 border border-[#1e293b] bg-[#0c1324]/80 hover:border-[#00f3ff] transition-all glass-panel"
+            {/* Floating Selected Gate Diagnostics Card */}
+            <AnimatePresence>
+              {selectedGate && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute top-2 right-2 w-64 glass-panel p-3 bg-[#0c1324]/90 backdrop-blur-md border-[#ff00ff]/50 rounded-none z-10 pointer-events-auto shadow-[0_0_15px_rgba(255,0,255,0.2)]"
+                >
+                  <div className="flex justify-between items-center border-b border-[#ff00ff]/20 pb-1.5 mb-2">
+                    <span className="text-[9px] font-bold text-[#ff00ff] uppercase tracking-wider font-mono">Gate Diagnostics</span>
+                    <button 
+                      onClick={() => setSelectedGateId(null)}
+                      className="text-[#bbc9cd] hover:text-white font-mono text-[9px] cursor-pointer"
                     >
-                      <div
-                        className="w-1.5 h-1.5 rounded-none flex-shrink-0"
-                        style={{ backgroundColor: gate.status === 'congested' ? '#f43f5e' : '#34d399' }}
-                      />
-                      <span className="text-xs font-bold uppercase text-white flex-1">{gate.name}</span>
-                      <span className="text-[9px] text-[#bbc9cd]">{gate.occupancy.toLocaleString()} fans</span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 border"
-                        style={{
-                          color: gate.status === 'congested' ? '#f43f5e' : '#34d399',
-                          borderColor: gate.status === 'congested' ? '#f43f5e' : '#34d399',
-                        }}>
-                        {gate.status.toUpperCase()}
+                      [CLOSE]
+                    </button>
+                  </div>
+                  <h3 className="text-xs font-black text-white uppercase tracking-tight mb-0.5">{selectedGate.name}</h3>
+                  <p className="text-[8px] text-[#bbc9cd] font-mono mb-2">ID: {selectedGate.id} | ZONE: {selectedGate.zoneId}</p>
+                  
+                  <div className="grid grid-cols-2 gap-2 text-[9px] font-mono border-t border-[#1e293b] pt-2 mb-3">
+                    <div>
+                      <span className="text-[#bbc9cd] text-[8px] block uppercase">Current Flow</span>
+                      <span className="text-white font-bold text-[11px]">{selectedGate.occupancy.toLocaleString()} fans</span>
+                    </div>
+                    <div>
+                      <span className="text-[#bbc9cd] text-[8px] block uppercase">Rate</span>
+                      <span className="text-white font-bold text-[11px]">{selectedGate.throughputRate} / min</span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-[#bbc9cd] text-[8px] block uppercase">Status</span>
+                      <span className="font-bold text-[11px] uppercase"
+                        style={{ color: selectedGate.status === 'congested' || selectedGate.status === 'critical' ? '#f43f5e' : '#34d399' }}>
+                        {selectedGate.status}
                       </span>
-                      <span className="text-[9px] text-[#bbc9cd] font-mono">{gate.throughputRate}/min</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </>
-            )}
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      setCommand(`Redirect fans from ${selectedGate.id} to Gate `);
+                    }}
+                    className="w-full bg-[#00f3ff]/20 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-[#001f25] text-[9px] font-bold uppercase py-1.5 transition-all text-center cursor-pointer"
+                  >
+                    Configure Redirection
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Command Console */}
