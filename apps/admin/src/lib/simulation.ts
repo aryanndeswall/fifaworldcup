@@ -18,6 +18,8 @@ export interface TelemetrySnapshot {
     occupancy: number;
     status: string;
     throughputRate: number;
+    latitude: number;
+    longitude: number;
   }>;
   globalStats: {
     totalOccupancy: number;
@@ -128,8 +130,30 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
     };
   });
 
-  const gateSnapshots = dbGates.map(g => {
+  const gateSnapshots = dbGates.map((g, index) => {
     const s = state[g.id] ?? { occupancy: 0, throughput: 30, status: 'active' };
+    
+    // Parse coordinates with deterministic radial fallback centered on stadium
+    let latitude = 34.0522;
+    let longitude = -118.2437;
+    if (g.coordinates) {
+      try {
+        const parsed = JSON.parse(g.coordinates);
+        if (typeof parsed.latitude === 'number' && typeof parsed.longitude === 'number') {
+          latitude = parsed.latitude;
+          longitude = parsed.longitude;
+        }
+      } catch (e) {
+        console.warn(`Failed to parse coordinates for gate ${g.id}:`, e);
+      }
+    } else {
+      // Fallback ring offset based on index
+      const angle = (index * 2 * Math.PI) / 5;
+      const radius = 0.0008; // deterministic small offset
+      latitude += Math.sin(angle) * radius;
+      longitude += Math.cos(angle) * radius;
+    }
+
     return {
       id: g.id,
       name: g.name,
@@ -137,6 +161,8 @@ export async function getSnapshot(): Promise<TelemetrySnapshot> {
       occupancy: s.occupancy,
       status: s.status,
       throughputRate: s.throughput,
+      latitude,
+      longitude,
     };
   });
 
