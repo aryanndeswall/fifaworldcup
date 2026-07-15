@@ -6,6 +6,8 @@ import { useTelemetry } from '@/hooks/useTelemetry';
 import { DispatchDrawer } from '@/components/DispatchDrawer';
 import { useIncidentStore } from '@/stores/useIncidentStore';
 import { InteractiveMap } from '@/components/InteractiveMap';
+import { ThroughputAreaChart } from '@/components/charts/ThroughputAreaChart';
+import { CapacityBarChart } from '@/components/charts/CapacityBarChart';
 
 const SEVERITY_COLORS: Record<string, string> = {
   normal: '#00f3ff',
@@ -33,6 +35,15 @@ export default function OperationsCommandCenter() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [selectedGateId, setSelectedGateId] = useState<string | null>(null);
+  const [isPending, startTransition] = React.useTransition();
+  const [gateHistories, setGateHistories] = useState<Record<string, number[]>>({});
+
+  const handleSelectGate = (gateId: string | null) => {
+    startTransition(() => {
+      setSelectedGateId(gateId);
+    });
+  };
+
   const [redirectionInfo, setRedirectionInfo] = useState<{ sourceGateId: string; targetGateId: string } | null>(null);
   const logEndRef = useRef<HTMLDivElement>(null);
 
@@ -48,6 +59,23 @@ export default function OperationsCommandCenter() {
   const globalStats = snapshot?.globalStats;
   const zones = snapshot?.zones ?? [];
   const gates = snapshot?.gates ?? [];
+
+  // Update gate histories dynamically, capping length at 10 ticks
+  useEffect(() => {
+    if (!gates || gates.length === 0) return;
+    setGateHistories(prev => {
+      const updated = { ...prev };
+      gates.forEach(gate => {
+        const existing = updated[gate.id] || [];
+        const nextQueue = [...existing, gate.throughputRate];
+        if (nextQueue.length > 10) {
+          nextQueue.shift();
+        }
+        updated[gate.id] = nextQueue;
+      });
+      return updated;
+    });
+  }, [gates]);
 
   // Resolve gate coordinates for redirection line path animation
   const activeRedirection = useMemo(() => {
@@ -309,7 +337,7 @@ export default function OperationsCommandCenter() {
             <InteractiveMap
               gates={gates}
               selectedGateId={selectedGateId}
-              onSelectGate={(gate) => setSelectedGateId(gate.id)}
+              onSelectGate={(gate) => handleSelectGate(gate.id)}
               activeRedirection={activeRedirection}
             />
 
@@ -350,6 +378,11 @@ export default function OperationsCommandCenter() {
               </div>
             )}
 
+            {/* Collapsible Capacity Distribution HUD */}
+            <div className="absolute bottom-2 left-2 z-10 pointer-events-auto">
+              <CapacityBarChart zones={zones} />
+            </div>
+
             {/* Floating Selected Gate Diagnostics Card */}
             <AnimatePresence>
               {selectedGate && (
@@ -360,10 +393,13 @@ export default function OperationsCommandCenter() {
                   className="absolute top-2 right-2 w-64 glass-panel p-3 bg-[#0c1324]/90 backdrop-blur-md border-[#ff00ff]/50 rounded-none z-10 pointer-events-auto shadow-[0_0_15px_rgba(255,0,255,0.2)]"
                 >
                   <div className="flex justify-between items-center border-b border-[#ff00ff]/20 pb-1.5 mb-2">
-                    <span className="text-[9px] font-bold text-[#ff00ff] uppercase tracking-wider font-mono">Gate Diagnostics</span>
+                    <span className="font-mono text-[10px] font-bold leading-3 text-[#ff00ff] uppercase tracking-wider">
+                      GATE DIAGNOSTICS: {selectedGate.id}
+                    </span>
                     <button 
-                      onClick={() => setSelectedGateId(null)}
+                      onClick={() => handleSelectGate(null)}
                       className="text-[#bbc9cd] hover:text-white font-mono text-[9px] cursor-pointer"
+                      aria-label="Close Diagnostics"
                     >
                       [CLOSE]
                     </button>
@@ -371,16 +407,26 @@ export default function OperationsCommandCenter() {
                   <h3 className="text-xs font-black text-white uppercase tracking-tight mb-0.5">{selectedGate.name}</h3>
                   <p className="text-[8px] text-[#bbc9cd] font-mono mb-2">ID: {selectedGate.id} | ZONE: {selectedGate.zoneId}</p>
                   
+                  <div aria-live="polite" className="mb-2">
+                    <span className="font-mono text-xs font-bold leading-[14px] text-white">
+                      {selectedGate.throughputRate} PAX/MIN
+                    </span>
+                  </div>
+
+                  <div className="mb-2">
+                    <ThroughputAreaChart history={gateHistories[selectedGate.id] || []} />
+                  </div>
+
+                  <div className="text-[8px] font-normal leading-2.5 text-[#bbc9cd] font-mono mb-2 uppercase">
+                    FLOW RATE TELEMETRY (10s WINDOW)
+                  </div>
+
                   <div className="grid grid-cols-2 gap-2 text-[9px] font-mono border-t border-[#1e293b] pt-2 mb-3">
                     <div>
                       <span className="text-[#bbc9cd] text-[8px] block uppercase">Current Flow</span>
                       <span className="text-white font-bold text-[11px]">{selectedGate.occupancy.toLocaleString()} fans</span>
                     </div>
                     <div>
-                      <span className="text-[#bbc9cd] text-[8px] block uppercase">Rate</span>
-                      <span className="text-white font-bold text-[11px]">{selectedGate.throughputRate} / min</span>
-                    </div>
-                    <div className="col-span-2">
                       <span className="text-[#bbc9cd] text-[8px] block uppercase">Status</span>
                       <span className="font-bold text-[11px] uppercase"
                         style={{ color: selectedGate.status === 'congested' || selectedGate.status === 'critical' ? '#f43f5e' : '#34d399' }}>
