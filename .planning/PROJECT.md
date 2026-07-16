@@ -30,7 +30,11 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - ✓ **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists dynamically mapped to roles, syncing via consolidated SSE stream — Phase 8
 
 ### Active
-*(None — all milestone v2.0 requirements validated)*
+- [ ] **DEPLOY-01**: Configure Vercel serverless deployment settings for both Admin and Fan applications.
+- [ ] **DEPLOY-02**: Establish production environment schema migrations and database connection pooling.
+- [ ] **DEPLOY-03**: Integrate production Clerk authentication and Upstash Redis configurations.
+- [ ] **DEPLOY-04**: Create GitHub Actions CI/CD pipeline for compilation, linting, and automated test execution.
+- [ ] **DEPLOY-05**: Implement health/diagnostic APIs and a production verification integration script.
 
 ### Out of Scope
 - **Dedicated WebSocket Servers** — Replaced by serverless-friendly push/pull channels (SSE / polling / Upstash) to enable 100% Vercel deployment.
@@ -58,9 +62,20 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - **v1.0 MVP** — Shipped on 2026-07-10 (Serverless Next.js 15 monorepo consolidation, Neon PostgreSQL/PostGIS integration, Gemini Command Gateway, stateless SSE telemetry stream).
 - **v2.0 Operations** — Shipped on 2026-07-16 (Animated cyberpunk UI redesign, full-screen Mapbox GIS map overlays with pulsing turnstile indicators and route animations, live custom SVG analytics charts, and mobile-first volunteer mesh portal checklists).
 
-## Next Milestone Goals (v3.0)
+## Current Milestone: v3.0 Deployment & Environment
+
+**Goal:** Establish production readiness by configuring Vercel serverless deployment, setting up environment variables/health checks, and building CI/CD pipelines.
+
+**Target features:**
+- **Vercel Serverless Configuration**: Setup and deploy frontend apps (Admin and Fan) to Vercel with correct route configurations.
+- **Environment & DB Setup**: Set up Neon serverless database production connection pooling, migration states, and staging/prod env variables.
+- **Auth & Cache Integration**: Configure production Clerk credentials and Upstash Redis REST edge bindings.
+- **CI/CD Pipelines**: Write GitHub Actions workflows for automated code build checks, lint runs, and verification test runs.
+- **Health Diagnostics**: Add health-check endpoints and run production verify scripts.
+
+## Next Milestone Goals (v4.0)
 - **3D Stadium Models** — Integrate WebGL-based 3D stadium meshes to enable advanced spatial coordinate routing and operator visibility.
 - **Multilingual Support** — Implement multi-language localized copywriting parameters for international fans and security coordinators.
 
 ---
-*Last updated: 2026-07-16 after v2.0 milestone completion*
+*Last updated: 2026-07-16 after v3.0 milestone start*
