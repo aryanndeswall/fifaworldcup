@@ -55,28 +55,12 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 
 ## Current State
 
-Active Milestone **v2.0 (Operations & Visuals)** completed on 2026-07-16.
-- Shipped version **v1.0 (MVP)** on 2026-07-10.
-- All v2.0 operations features, digital twins, GIS mapping overlays, custom analytics SVGs, and volunteer meshes fully functional and verified.
+- **v1.0 MVP** — Shipped on 2026-07-10 (Serverless Next.js 15 monorepo consolidation, Neon PostgreSQL/PostGIS integration, Gemini Command Gateway, stateless SSE telemetry stream).
+- **v2.0 Operations** — Shipped on 2026-07-16 (Animated cyberpunk UI redesign, full-screen Mapbox GIS map overlays with pulsing turnstile indicators and route animations, live custom SVG analytics charts, and mobile-first volunteer mesh portal checklists).
+
+## Next Milestone Goals (v3.0)
+- **3D Stadium Models** — Integrate WebGL-based 3D stadium meshes to enable advanced spatial coordinate routing and operator visibility.
+- **Multilingual Support** — Implement multi-language localized copywriting parameters for international fans and security coordinators.
 
 ---
-
-## Evolution
-
-This document evolves at phase transitions and milestone boundaries.
-
-**After each phase transition** (via `/gsd-transition`):
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
-
-**After each milestone** (via `/gsd-complete-milestone`):
-1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
-4. Update Context with current state
-
----
-*Last updated: 2026-07-16 after Phase 8 completion*
+*Last updated: 2026-07-16 after v2.0 milestone completion*

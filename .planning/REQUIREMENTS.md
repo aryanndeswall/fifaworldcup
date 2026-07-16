@@ -13,11 +13,11 @@
 - [x] **UI-03**: Integrate click/hover active micro-animations on interactive UI nodes.
 
 ### 3. Ingress Analytics Charts (CHARTS)
-- [ ] **CHARTS-01**: Render client-side area chart showing real-time turnstile throughput rates.
-- [ ] **CHARTS-02**: Render bar chart showing capacity distribution across stadium zones.
+- [x] **CHARTS-01**: Render client-side area chart showing real-time turnstile throughput rates.
+- [x] **CHARTS-02**: Render bar chart showing capacity distribution across stadium zones.
 
 ### 4. Reactive Volunteer Dispatch (DISPATCH)
-- [ ] **DISPATCH-01**: Sync task checklists reactively using Zustand SSE bindings.
+- [x] **DISPATCH-01**: Sync task checklists reactively using Zustand SSE bindings.
 
 ## Future Requirements (Deferred)
 - **3D Stadium Models** — Defer rendering full WebGL 3D meshes to v3.0.
@@ -36,6 +36,6 @@
 | UI-01          | Phase 6 | Plan 1-3| Yes      |
 | UI-02          | Phase 6 | Plan 2 | Yes      |
 | UI-03          | Phase 6 | Plan 3 | Yes      |
-| CHARTS-01      | Phase 8 | —    | No       |
-| CHARTS-02      | Phase 8 | —    | No       |
-| DISPATCH-01    | Phase 8 | —    | No       |
+| CHARTS-01      | Phase 8 | Plan 1 | Yes      |
+| CHARTS-02      | Phase 8 | Plan 1 | Yes      |
+| DISPATCH-01    | Phase 8 | Plan 2 | Yes      |

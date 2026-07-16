@@ -536,9 +536,25 @@ export default function OperationsCommandCenter() {
                   whileTap={{ scale: 0.98 }}
                   className="p-3.5 border rounded-none cursor-pointer transition-all bg-[#0f172a]/60 border-[#1e293b] hover:border-[#00f3ff]/50 shadow-[0_0_10px_rgba(15,23,42,0.5)]"
                   style={{ borderLeftWidth: '3px', borderLeftColor: SEVERITY_COLORS[inc.severity] || '#bbc9cd' }}
-                  onClick={() => {
+                  onClick={async () => {
                     if (window.confirm("Resolve Incident: Are you sure you want to mark this incident as resolved and archive it?")) {
-                      updateIncidentStatus(inc.id, 'resolved');
+                      try {
+                        const res = await fetch('/api/incidents/resolve', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json'
+                          },
+                          body: JSON.stringify({ incidentId: inc.id })
+                        });
+                        if (res.ok) {
+                          updateIncidentStatus(inc.id, 'resolved');
+                        } else {
+                          alert("Failed to resolve incident on server.");
+                        }
+                      } catch (err) {
+                        console.error("Error resolving incident:", err);
+                        alert("Error resolving incident.");
+                      }
                     }
                   }}
                 >
