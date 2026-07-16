@@ -28,10 +28,10 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - ✓ **MAP-INTERACTIVE**: Interactive Mapbox components displaying real-time zone congestion and animated redirection paths — Phase 7
 - ✓ **CHARTS-ANALYTICS**: Live custom SVG area charts for gate throughput and horizontal bar charts showing zone occupancy distribution overlays — Phase 8
 - ✓ **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists dynamically mapped to roles, syncing via consolidated SSE stream — Phase 8
+- ✓ **DEPLOY-01**: Configure Vercel serverless deployment settings for both Admin and Fan applications (Validated in Phase 9).
+- ✓ **DEPLOY-02**: Establish production environment schema migrations and database connection pooling (Validated in Phase 9).
 
 ### Active
-- [ ] **DEPLOY-01**: Configure Vercel serverless deployment settings for both Admin and Fan applications.
-- [ ] **DEPLOY-02**: Establish production environment schema migrations and database connection pooling.
 - [ ] **DEPLOY-03**: Integrate production Clerk authentication and Upstash Redis configurations.
 - [ ] **DEPLOY-04**: Create GitHub Actions CI/CD pipeline for compilation, linting, and automated test execution.
 - [ ] **DEPLOY-05**: Implement health/diagnostic APIs and a production verification integration script.
@@ -61,6 +61,7 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 
 - **v1.0 MVP** — Shipped on 2026-07-10 (Serverless Next.js 15 monorepo consolidation, Neon PostgreSQL/PostGIS integration, Gemini Command Gateway, stateless SSE telemetry stream).
 - **v2.0 Operations** — Shipped on 2026-07-16 (Animated cyberpunk UI redesign, full-screen Mapbox GIS map overlays with pulsing turnstile indicators and route animations, live custom SVG analytics charts, and mobile-first volunteer mesh portal checklists).
+- **Phase 9: Vercel & DB Setup** — Shipped on 2026-07-17 (Vercel monorepo deployment filters, out-of-band migrator script, initial schema migrations SQL, and Neon database connection pool sizing limits).
 
 ## Current Milestone: v3.0 Deployment & Environment
 
@@ -78,4 +79,4 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - **Multilingual Support** — Implement multi-language localized copywriting parameters for international fans and security coordinators.
 
 ---
-*Last updated: 2026-07-16 after v3.0 milestone start*
+*Last updated: 2026-07-17 after Phase 9 execution completion*
