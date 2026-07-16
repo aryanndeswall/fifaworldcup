@@ -1,16 +1,14 @@
 import { defineConfig } from 'drizzle-kit';
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL is not set');
-}
+const dbUrl = process.env.DATABASE_URL || 'postgresql://mock:mock@localhost:5432/mock';
 
 export default defineConfig({
-  schema: './src/lib/db/schema.ts',
-  out: './drizzle',
+  schema: './packages/db/src/schema.ts',
+  out: './packages/db/drizzle',
   dialect: 'postgresql',
   schemaFilter: ["public"],
   tablesFilter: ["zones", "gates", "turnstiles", "incidents"],
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    url: dbUrl,
   },
 });
