@@ -3,10 +3,10 @@
 ## Scoped Requirements
 
 ### 1. Vercel Serverless Configuration (DEPLOY-01)
-- [ ] **DEPLOY-01**: Configure Vercel projects for `apps/admin` and `apps/fan` with monorepo build rules, outside-directory package loading, and workspace build filtering (`vercel-ignore.sh`).
+- [x] **DEPLOY-01**: Configure Vercel projects for `apps/admin` and `apps/fan` with monorepo build rules, outside-directory package loading, and workspace build filtering (`vercel-ignore.sh`).
 
 ### 2. Database & Cache Integration (DEPLOY-02)
-- [ ] **DEPLOY-02**: Implement Neon Serverless pgBouncer connection pooling limits (`max: 1` per serverless lambda, short idle timeouts) and set up out-of-band DB migrations in the deployment pipeline.
+- [x] **DEPLOY-02**: Implement Neon Serverless pgBouncer connection pooling limits (`max: 1` per serverless lambda, short idle timeouts) and set up out-of-band DB migrations in the deployment pipeline.
 
 ### 3. Production Environment & Auth Setup (DEPLOY-03)
 - [ ] **DEPLOY-03**: Implement build-time/runtime environment variable validation via Zod, configure production Clerk wildcard cookie session sharing, and connect connectionless Upstash Redis HTTP REST bindings.
@@ -30,8 +30,8 @@
 
 | Requirement ID | Phase | Plan | Verified |
 |----------------|-------|------|----------|
-| DEPLOY-01      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | —    | No       |
-| DEPLOY-02      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | —    | No       |
+| DEPLOY-01      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | [Plan 09-01](file:///D:/fifaworldcup/.planning/phases/09-vercel-db-setup-v3-0/09-01-PLAN.md) | Yes      |
+| DEPLOY-02      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | [Plan 09-01](file:///D:/fifaworldcup/.planning/phases/09-vercel-db-setup-v3-0/09-01-PLAN.md) | Yes      |
 | DEPLOY-03      | [Phase 10](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-10-environment-auth--health-checks) | —    | No       |
 | DEPLOY-04      | [Phase 11](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-11-cicd-pipeline--e2e-verification) | —    | No       |
 | DEPLOY-05      | [Phase 10](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-10-environment-auth--health-checks) | —    | No       |
