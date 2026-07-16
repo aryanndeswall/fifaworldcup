@@ -30,8 +30,8 @@
 
 | Requirement ID | Phase | Plan | Verified |
 |----------------|-------|------|----------|
-| DEPLOY-01      | Phase 9 | —    | No       |
-| DEPLOY-02      | Phase 9 | —    | No       |
-| DEPLOY-03      | Phase 10| —    | No       |
-| DEPLOY-04      | Phase 11| —    | No       |
-| DEPLOY-05      | Phase 10| —    | No       |
+| DEPLOY-01      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | —    | No       |
+| DEPLOY-02      | [Phase 9](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-9-vercel--db-setup) | —    | No       |
+| DEPLOY-03      | [Phase 10](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-10-environment-auth--health-checks) | —    | No       |
+| DEPLOY-04      | [Phase 11](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-11-cicd-pipeline--e2e-verification) | —    | No       |
+| DEPLOY-05      | [Phase 10](file:///D:/fifaworldcup/.planning/ROADMAP.md#phase-10-environment-auth--health-checks) | —    | No       |
