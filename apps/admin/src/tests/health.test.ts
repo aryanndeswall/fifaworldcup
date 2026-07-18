@@ -1,3 +1,6 @@
+// Set environment flag to force MockRedis before any imports load the redis module
+process.env.USE_MOCK_REDIS = 'true';
+
 import assert from 'assert';
 import { db } from '@arenaos/db';
 import { redis } from '@arenaos/lib';
@@ -10,34 +13,13 @@ const originalRedisPing = redis.ping;
 import { GET as getAdminHealth } from '../app/api/health/route';
 import { GET as getFanHealth } from '../../../fan/src/app/api/health/route';
 
-// Helper to mock redis.ping on both the instance and Upstash Redis prototype
-function mockRedisPing(fn: () => Promise<any>) {
-  redis.ping = fn;
-  try {
-    const { Redis } = require('@upstash/redis');
-    if (Redis && Redis.prototype) {
-      Redis.prototype.ping = fn;
-    }
-  } catch (_) {}
-}
-
-function restoreRedisPing() {
-  redis.ping = originalRedisPing;
-  try {
-    const { Redis } = require('@upstash/redis');
-    if (Redis && Redis.prototype) {
-      Redis.prototype.ping = originalRedisPing;
-    }
-  } catch (_) {}
-}
-
 async function runTests() {
   console.log('Running health check integration tests...');
 
   // Test Case 1: Healthy system
   console.log('Test 1: Healthy system (both DB and Redis connected)...');
   db.execute = () => Promise.resolve({} as any);
-  mockRedisPing(() => Promise.resolve('PONG'));
+  redis.ping = () => Promise.resolve('PONG');
 
   const res1 = await getAdminHealth();
   assert.strictEqual(res1.status, 200);
@@ -54,7 +36,7 @@ async function runTests() {
   // Test Case 2: DB Connection Failure
   console.log('Test 2: DB connection failure handling...');
   db.execute = () => Promise.reject(new Error('Connection timeout'));
-  mockRedisPing(() => Promise.resolve('PONG'));
+  redis.ping = () => Promise.resolve('PONG');
 
   const res2 = await getAdminHealth();
   assert.strictEqual(res2.status, 500);
@@ -69,7 +51,7 @@ async function runTests() {
   // Test Case 3: Redis Connection Failure
   console.log('Test 3: Redis connection failure handling...');
   db.execute = () => Promise.resolve({} as any);
-  mockRedisPing(() => Promise.reject(new Error('Redis is down')));
+  redis.ping = () => Promise.reject(new Error('Redis is down'));
 
   const res3 = await getAdminHealth();
   const body3 = await res3.json();
@@ -82,13 +64,11 @@ async function runTests() {
 
   // Test Case 4: Fan Health Check Endpoint
   console.log('Test 4: Fan health check validation...');
-  // import { dbReadonly } from '@arenaos/db' inside fan route.ts
-  // We should mock dbReadonly execute as well
   const { dbReadonly } = await import('@arenaos/db');
   const originalDbReadonlyExecute = dbReadonly.execute;
   
   dbReadonly.execute = () => Promise.resolve({} as any);
-  mockRedisPing(() => Promise.resolve('PONG'));
+  redis.ping = () => Promise.resolve('PONG');
 
   try {
     const res4 = await getFanHealth();
@@ -106,7 +86,7 @@ async function runTests() {
 
   // Restore methods
   db.execute = originalDbExecute;
-  restoreRedisPing();
+  redis.ping = originalRedisPing;
 
   console.log('✓ Health check integration tests completed successfully!');
 }
