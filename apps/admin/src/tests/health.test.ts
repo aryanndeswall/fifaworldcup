@@ -2,19 +2,19 @@
 process.env.USE_MOCK_REDIS = 'true';
 
 import assert from 'assert';
-import { db } from '@arenaos/db';
-import { redis } from '@arenaos/lib';
-
-// Capture original methods
-const originalDbExecute = db.execute;
-const originalRedisPing = redis.ping;
 
 async function runTests() {
   console.log('Running health check integration tests...');
 
-  // Dynamically import route handlers to ensure USE_MOCK_REDIS is set first
+  // Dynamically import dependencies and route handlers to ensure USE_MOCK_REDIS is set first
+  const { db } = await import('@arenaos/db');
+  const { redis } = await import('@arenaos/lib');
   const { GET: getAdminHealth } = await import('../app/api/health/route');
   const { GET: getFanHealth } = await import('../../../fan/src/app/api/health/route');
+
+  // Capture original methods
+  const originalDbExecute = db.execute;
+  const originalRedisPing = redis.ping;
 
   // Test Case 1: Healthy system
   console.log('Test 1: Healthy system (both DB and Redis connected)...');
