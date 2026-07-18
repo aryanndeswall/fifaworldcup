@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { db } from '@arenaos/db';
+import { db, zones, gates, incidents } from '@arenaos/db';
 
 // Mock db.select to prevent real Postgres queries
 // @ts-ignore
@@ -7,16 +7,17 @@ db.select = () => {
   return {
     from: (table: any) => {
       const tableName = table.tableName || (table._ && table._.name);
-      if (tableName === 'zones') {
+      if (table === zones) {
         return Promise.resolve([
           { id: 'Zone A', name: 'Zone A', capacity: 50000 }
         ]);
       }
-      if (tableName === 'gates') {
+      if (table === gates) {
         return Promise.resolve([
           { id: 'Gate 1', name: 'Gate 1', zoneId: 'Zone A', currentOccupancy: 100, coordinates: '{"latitude": 34.05, "longitude": -118.24}' }
         ]);
       }
+      // For other tables like incidents
       return {
         where: () => Promise.resolve([])
       };
@@ -63,8 +64,8 @@ async function runTests() {
     assert.strictEqual(intervalDelay, 3000, 'SSE should check/tick every 3 seconds');
     assert.ok(intervalCallback !== null, 'setInterval should have been called');
 
-    // 2. Trigger the interval callback 9 times manually (1 + 9 = 10 events)
-    for (let i = 0; i < 8; i++) {
+    // 2. Trigger the interval callback 9 times manually (ticks 1 to 9)
+    for (let i = 0; i < 9; i++) {
       await intervalCallback!();
       const chunk = await reader.read();
       assert.ok(!chunk.done);
