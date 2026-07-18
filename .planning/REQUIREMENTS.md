@@ -12,7 +12,7 @@
 - [x] **DEPLOY-03**: Implement build-time/runtime environment variable validation via Zod, configure production Clerk wildcard cookie session sharing, and connect connectionless Upstash Redis HTTP REST bindings.
 
 ### 4. CI/CD Automated Pipelines (DEPLOY-04)
-- [ ] **DEPLOY-04**: Write GitHub Actions workflows running workspace linting (`next lint`), TypeScript compilation (`tsc`), Next.js builds (`next build`), and automated unit/mock test runs.
+- [x] **DEPLOY-04**: Write GitHub Actions workflows running workspace linting (`next lint`), TypeScript compilation (`tsc`), Next.js builds (`next build`), and automated unit/mock test runs.
 
 ### 5. Health Monitoring & Live Verification (DEPLOY-05)
 - [x] **DEPLOY-05**: Implement a non-pre-rendered `/api/health` dynamic check route querying Neon & Upstash, and integrate a post-deployment E2E test verification script (`production-verify.test.ts`) bypassing authentication via secret headers.
