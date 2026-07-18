@@ -4,7 +4,7 @@
 
 - ✅ **v1.0 MVP** — Phases 1-5 (shipped 2026-07-10)
 - ✅ **v2.0 Operations** — Phases 6-8 (shipped 2026-07-16)
-- ⏳ **v3.0 Deployment & Environment** — Phases 9-11 (in progress)
+- ✅ **v3.0 Deployment & Environment** — Phases 9-11 (shipped 2026-07-19)
 
 ## Phases
 
@@ -28,31 +28,14 @@
 
 </details>
 
-## v3.0 Deployment & Environment (Phases 9-11)
+<details>
+<summary>✅ v3.0 Deployment & Environment (Phases 9-11) — SHIPPED 2026-07-19</summary>
 
-### Phase 9: Vercel & DB Setup (v3.0)
-Goal: Configure Vercel projects for the monorepo deployment and set up production Neon serverless database pooling limits and out-of-band schema migrations.
-**Requirements**: DEPLOY-01, DEPLOY-02
-- **Success Criteria:**
-  - Merging a pull request triggers a Vercel staging deployment for only the modified apps (Admin or Fan) utilizing the workspace filter script.
-  - Admin and Fan live deployments connect to separate database roles (read-write and read-only) with maximum active pooled connections capped at 1.
-  - Schema changes are applied to the database during deployment pipelines before new routes receive traffic, without running migrations in serverless runtime functions.
+- [x] Phase 9: Vercel & DB Setup (1/1 plan) — completed 2026-07-16
+- [x] Phase 10: Environment, Auth, & Health Checks (1/1 plan) — completed 2026-07-18
+- [x] Phase 11: CI/CD Pipeline & E2E Verification (1/1 plan) — completed 2026-07-19
 
-### Phase 10: Environment, Auth, & Health Checks (v3.0)
-Goal: Implement validation of staging and production environment configurations, Clerk middleware wildcard sessions, connectionless Upstash Redis HTTP REST bindings, and dynamic health check endpoints.
-**Requirements**: DEPLOY-03, DEPLOY-05
-- **Success Criteria:**
-  - Deployments immediately fail to build or start if any required environment variable is missing, displaying clear validation errors from Zod.
-  - Navigating between subdomains (e.g., admin.arenaos.dev and fan.arenaos.dev) maintains a single wildcard Clerk auth session.
-  - Server-Sent Events (SSE) telemetry endpoints query Upstash Redis strictly via HTTP REST endpoints and automatically close after 30 seconds to prevent runtime execution timeouts.
-  - Fetching the dynamic `/api/health` path returns a validated JSON report verifying live connections to Neon DB and Upstash Redis without utilizing stale cached responses.
-
-### Phase 11: CI/CD Pipeline & E2E Verification (v3.0)
-Goal: Set up automated GitHub Actions for workspace checking and a production validation system bypassing auth.
-**Requirements**: DEPLOY-04
-- **Success Criteria:**
-  - Pushing to main triggers a GitHub Actions workflow that executes compilation type-checks, lints, next builds, and tests, failing the build on any error.
-  - Post-deployment verification script runs against live Vercel deployments, successfully validating Clerk, Gemini AI, and Upstash services using secret test bypass headers.
+</details>
 
 ## Progress
 
@@ -66,6 +49,6 @@ Goal: Set up automated GitHub Actions for workspace checking and a production va
 | 6. Animated UI Redesign | v2.0 | 3/3 | Complete | 2026-07-12 |
 | 7. Interactive GIS Maps | v2.0 | 5/5 | Complete | 2026-07-15 |
 | 8. Ingress Analytics & Volunteer Dispatch | v2.0 | 2/2 | Complete | 2026-07-15 |
-| 9. Vercel & DB Setup | v3.0 | 1/1 | Complete   | 2026-07-16 |
-| 10. Environment, Auth, & Health Checks | v3.0 | 1/1 | Complete   | 2026-07-18 |
-| 11. CI/CD Pipeline & E2E Verification | v3.0 | 1/1 | Complete   | 2026-07-18 |
+| 9. Vercel & DB Setup | v3.0 | 1/1 | Complete | 2026-07-16 |
+| 10. Environment, Auth, & Health Checks | v3.0 | 1/1 | Complete | 2026-07-18 |
+| 11. CI/CD Pipeline & E2E Verification | v3.0 | 1/1 | Complete | 2026-07-19 |

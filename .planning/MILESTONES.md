@@ -1,5 +1,15 @@
 # Milestones
 
+## v3.0 Deployment & Environment (Shipped: 2026-07-18)
+
+**Phases completed:** 3 phases, 3 plans, 0 tasks
+
+**Key accomplishments:**
+
+- Phase 11: CI/CD Pipeline & E2E Verification
+
+---
+
 ## 2.0 Operations (Shipped: 2026-07-16)
 
 **Phases completed:** 3 phases, 10 plans, 18 tasks

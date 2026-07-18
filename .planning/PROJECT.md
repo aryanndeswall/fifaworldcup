@@ -30,11 +30,14 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - ✓ **VOLUNTEER-DISPATCH**: Real-time updates for volunteer task checklists dynamically mapped to roles, syncing via consolidated SSE stream — Phase 8
 - ✓ **DEPLOY-01**: Configure Vercel serverless deployment settings for both Admin and Fan applications (Validated in Phase 9).
 - ✓ **DEPLOY-02**: Establish production environment schema migrations and database connection pooling (Validated in Phase 9).
+- ✓ **DEPLOY-03**: Integrate production Clerk authentication and Upstash Redis configurations — v3.0
+- ✓ **DEPLOY-04**: Create GitHub Actions CI/CD pipeline for compilation, linting, and automated test execution — v3.0
+- ✓ **DEPLOY-05**: Implement health/diagnostic APIs and a production verification integration script — v3.0
 
 ### Active
-- [ ] **DEPLOY-03**: Integrate production Clerk authentication and Upstash Redis configurations.
-- [ ] **DEPLOY-04**: Create GitHub Actions CI/CD pipeline for compilation, linting, and automated test execution.
-- [ ] **DEPLOY-05**: Implement health/diagnostic APIs and a production verification integration script.
+*(Ready for planning in the next milestone)*
+- [ ] **3D-STADIUM**: Integrate WebGL-based 3D stadium meshes to enable advanced spatial coordinate routing (Milestone v4.0).
+- [ ] **MULTILINGUAL**: Implement multi-language localized copywriting parameters for international fans and security coordinators (Milestone v4.0).
 
 ### Out of Scope
 - **Dedicated WebSocket Servers** — Replaced by serverless-friendly push/pull channels (SSE / polling / Upstash) to enable 100% Vercel deployment.
@@ -79,4 +82,4 @@ A unified, real-time command dashboard that uses Gemini AI to translate natural 
 - **Multilingual Support** — Implement multi-language localized copywriting parameters for international fans and security coordinators.
 
 ---
-*Last updated: 2026-07-17 after Phase 9 execution completion*
+*Last updated: 2026-07-19 after v3.0 milestone completion*
