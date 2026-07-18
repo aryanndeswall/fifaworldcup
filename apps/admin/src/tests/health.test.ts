@@ -9,12 +9,12 @@ import { redis } from '@arenaos/lib';
 const originalDbExecute = db.execute;
 const originalRedisPing = redis.ping;
 
-// Import route handlers
-import { GET as getAdminHealth } from '../app/api/health/route';
-import { GET as getFanHealth } from '../../../fan/src/app/api/health/route';
-
 async function runTests() {
   console.log('Running health check integration tests...');
+
+  // Dynamically import route handlers to ensure USE_MOCK_REDIS is set first
+  const { GET: getAdminHealth } = await import('../app/api/health/route');
+  const { GET: getFanHealth } = await import('../../../fan/src/app/api/health/route');
 
   // Test Case 1: Healthy system
   console.log('Test 1: Healthy system (both DB and Redis connected)...');
