@@ -41,3 +41,8 @@ htmlcov/
 docker-data/
 postgres-data/
 redis-data/
+
+# Build caches
+*.tsbuildinfo
+.pnpm-debug.log
+
