@@ -44,6 +44,9 @@ const testFiles = [
   'src/tests/map-components.test.ts',
   'src/tests/charts.test.ts',
   'src/tests/ingress-dispatch.test.ts',
+  'src/tests/env.test.ts',
+  'src/tests/sse-timeout.test.ts',
+  'src/tests/health.test.ts',
 ];
 
 console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
