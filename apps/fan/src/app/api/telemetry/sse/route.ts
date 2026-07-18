@@ -18,8 +18,21 @@ export async function GET(request: Request) {
         console.error('[SSE] Initial snapshot failed:', err);
       }
 
+      let ticks = 0;
+      const maxTicks = 10; // 30 seconds limit
+
       // Tick every 3 seconds
       const interval = setInterval(async () => {
+        ticks++;
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          try {
+            controller.enqueue(encoder.encode('event: end\ndata: {"stream": "ended"}\n\n'));
+            controller.close();
+          } catch (_) {}
+          return;
+        }
+
         try {
           const snapshot = await getSnapshot();
           const data = `data: ${JSON.stringify(snapshot)}\n\n`;
