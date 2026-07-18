@@ -19,6 +19,9 @@ export default clerkMiddleware(async (auth, request) => {
   if (!isPublicRoute(request) && !isBypass && !isPlaceholder) {
     await auth.protect();
   }
+}, {
+  domain: process.env.NODE_ENV === 'production' ? '.arenaos.dev' : undefined,
+  isSatellite: process.env.NODE_ENV === 'production',
 });
 
 export const config = {
