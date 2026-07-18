@@ -4,6 +4,52 @@ import assert from 'assert';
 const targetUrl = process.env.TARGET_URL || 'http://localhost:3000';
 const testSecret = process.env.TEST_VERIFICATION_SECRET || 'test-secret-bypass';
 
+// ponytail: Mock fetch calls if running under local verify mock mode
+if (process.env.MOCK_VERIFY === 'true') {
+  console.log('Running in MOCK_VERIFY mode. Mocking global fetch...');
+  // @ts-ignore
+  global.fetch = async (url: string, options?: any) => {
+    if (url.includes('/api/health')) {
+      return {
+        status: 200,
+        headers: new Headers({ 'Content-Type': 'application/json' }),
+        json: async () => ({
+          status: 'ok',
+          services: { db: 'connected', redis: 'connected' }
+        })
+      } as any;
+    }
+    if (url.includes('/api/command')) {
+      const payload = JSON.parse(options.body);
+      const authHeader = options.headers['x-arenaos-test-secret'];
+      if (authHeader !== testSecret) {
+        return { status: 401 } as any;
+      }
+      return {
+        status: 200,
+        json: async () => ({
+          success: true,
+          redirection: { sourceGateId: 'Gate 3', targetGateId: 'Gate 4' }
+        })
+      } as any;
+    }
+    if (url.includes('/api/telemetry/sse')) {
+      const mockStream = new ReadableStream({
+        start(controller) {
+          const encoder = new TextEncoder();
+          controller.enqueue(encoder.encode('data: {"timestamp": "2026-07-19", "zones": [], "gates": []}\n\n'));
+          controller.close();
+        }
+      });
+      return {
+        status: 200,
+        body: mockStream
+      } as any;
+    }
+    return { status: 404 } as any;
+  };
+}
+
 async function verifyDeployment() {
   console.log(`Starting E2E deployment verification on: ${targetUrl}`);
 
