@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { env } from '@arenaos/lib';
 
 const isPublicRoute = createRouteMatcher([
   '/sign-in(.*)',

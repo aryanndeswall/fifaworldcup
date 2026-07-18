@@ -1,4 +1,5 @@
 import './globals.css';
+import { env } from '@arenaos/lib';
 import { SideRays } from '@arenaos/ui';
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
